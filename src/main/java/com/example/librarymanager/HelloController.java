@@ -22,8 +22,6 @@ import javafx.beans.property.SimpleStringProperty;
 import java.io.*;
 import java.util.Scanner;
 
-import java.awt.Desktop;
-import java.net.URI;
 import javafx.scene.input.MouseEvent;
 
 public class HelloController {
@@ -1058,49 +1056,21 @@ public class HelloController {
 
     //handle links
 
+    // The three "Suggestions" on the dashboard: each opens the book's Open Library page
+    // (details, and a free borrow where the book allows it). See BookReader.
     @FXML
     private void handleone(MouseEvent event) {
-        String url = "https://online.fliphtml5.com/shbfot/qcvx/#p=10";
-        try {
-            if (Desktop.isDesktopSupported()) {
-                Desktop.getDesktop().browse(new URI(url));
-            } else {
-                // Laptop/Windows specific fallback
-                Runtime.getRuntime().exec("rundll32 url.dll,FileProtocolHandler " + url);
-            }
-        } catch (Exception e) {
-            System.out.println("Could not open browser: " + e.getMessage());
-        }
+        BookReader.open("It Ends With Us", "Colleen Hoover", "https://openlibrary.org/works/OL18020194W");
     }
 
     @FXML
     private void handletwo(MouseEvent event) {
-        String url = "https://online.anyflip.com/kcdpv/ecxn/mobile/index.html";
-        try {
-            if (Desktop.isDesktopSupported()) {
-                Desktop.getDesktop().browse(new URI(url));
-            } else {
-                // Laptop/Windows specific fallback
-                Runtime.getRuntime().exec("rundll32 url.dll,FileProtocolHandler " + url);
-            }
-        } catch (Exception e) {
-            System.out.println("Could not open browser: " + e.getMessage());
-        }
+        BookReader.open("To Kill A Mockingbird", "Harper Lee", "https://openlibrary.org/works/OL3140822W");
     }
 
     @FXML
     private void handlethree(MouseEvent event) {
-        String url = "https://online.fliphtml5.com/wqjwb/dvbo/#p=1";
-        try {
-            if (Desktop.isDesktopSupported()) {
-                Desktop.getDesktop().browse(new URI(url));
-            } else {
-                // Laptop/Windows specific fallback
-                Runtime.getRuntime().exec("rundll32 url.dll,FileProtocolHandler " + url);
-            }
-        } catch (Exception e) {
-            System.out.println("Could not open browser: " + e.getMessage());
-        }
+        BookReader.open("The Alchemist", "Paulo Coelho", "https://openlibrary.org/works/OL796465W");
     }
 }
 

@@ -10,6 +10,7 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
+        BookReader.hostServices = getHostServices();   // lets a book open in the system browser
 
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("log_out.fxml"));
 

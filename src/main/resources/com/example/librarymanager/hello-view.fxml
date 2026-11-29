@@ -283,7 +283,7 @@
                </stylesheets>
             </Pane>
             <Pane fx:id="pane_23" layoutX="518.0" layoutY="148.0" prefHeight="43.0" prefWidth="156.0" styleClass="pane_23" />
-            <Pane fx:id="pane_one2" layoutX="22.0" layoutY="391.0" onMouseClicked="#handleone" prefHeight="49.0" prefWidth="214.0" styleClass="pane_one" stylesheets="@style.css">
+            <Pane fx:id="pane_one2" layoutX="22.0" layoutY="391.0" onMouseClicked="#handleone" style="-fx-cursor: hand;" prefHeight="49.0" prefWidth="214.0" styleClass="pane_one" stylesheets="@style.css">
                <children>
                   <ImageView fitHeight="35.0" fitWidth="35.0" layoutX="15.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -302,7 +302,7 @@
                   </Label>
                </children>
             </Pane>
-            <Pane fx:id="pane_one21" layoutX="22.0" layoutY="449.0" onMouseClicked="#handletwo" prefHeight="43.0" prefWidth="214.0" styleClass="pane_one" stylesheets="@style.css">
+            <Pane fx:id="pane_one21" layoutX="22.0" layoutY="449.0" onMouseClicked="#handletwo" style="-fx-cursor: hand;" prefHeight="43.0" prefWidth="214.0" styleClass="pane_one" stylesheets="@style.css">
                <children>
                   <ImageView fitHeight="35.0" fitWidth="25.0" layoutX="15.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -321,7 +321,7 @@
                   </Label>
                </children>
             </Pane>
-            <Pane fx:id="pane_one211" layoutX="22.0" layoutY="499.0" onMouseClicked="#handlethree" prefHeight="49.0" prefWidth="214.0" styleClass="pane_one" stylesheets="@style.css">
+            <Pane fx:id="pane_one211" layoutX="22.0" layoutY="499.0" onMouseClicked="#handlethree" style="-fx-cursor: hand;" prefHeight="49.0" prefWidth="214.0" styleClass="pane_one" stylesheets="@style.css">
                <children>
                   <ImageView fitHeight="35.0" fitWidth="35.0" layoutX="17.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
                      <image>
