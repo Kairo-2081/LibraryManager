@@ -1,4 +1,4 @@
-# Runs BookVerse on a virtual screen, logs in and tours every page, and puts a
+# Runs BookVerse on a virtual screen, joins the demo and tours every page, and puts a
 # gallery of the scenes and a full walkthrough video at the top of the README. https://github.com/Kairo-2081/LiveNiro
 name: LiveNiro demo
 
@@ -24,21 +24,14 @@ jobs:
             java -cp build/classes/java/main com.example.librarymanager.ChatServer >/dev/null 2>&1 &
             sleep 1
             ./gradlew --no-daemon -q run
-          # A full tour: welcome, login, then every page in the sidebar and the chat.
+          # A full tour: welcome, Join Demo, then every page in the sidebar and the chat.
           scenes: |
             ## Welcome
             wait 2.5
 
-            ## Log in
-            click 537 403            # Log In
-            wait 1.5
-            focus Bookverse Login    # the login dialog
-            click 468 227
-            type s
-            click 468 303
-            type s
-            wait 0.5
-            click 408 356            # LOG IN
+            ## Join the demo
+            click 556 502            # Join Demo: a full library, no account needed
+            wait 1
 
             ## Dashboard
             wait 3
@@ -57,7 +50,14 @@ jobs:
 
             ## Return a book
             click 120 353
-            wait 3
+            wait 1.5
+            click 321 291            # Book ID
+            type B102
+            click 652 291            # return the overdue book; its fine moves to Due fines
+            wait 2.5
+            focus Success            # the confirmation dialog
+            key Return               # close it
+            wait 1.5
 
             ## Community chat
             click 120 127            # back to the dashboard

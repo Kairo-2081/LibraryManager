@@ -113,9 +113,10 @@ public class HelloController {
     private final ObservableList<Book> bookList = FXCollections.observableArrayList();
     private final ObservableList<Member> memberList = FXCollections.observableArrayList();
 
-    private final String BOOK_FILE = "library_data.txt";
-    private final String MEMBER_FILE = "members.txt";
-    private final String USER_DATA_FILE = "user_data.txt";
+    // The demo (Join Demo) has its own copies of these files; see DemoData.
+    private final String BOOK_FILE = DemoData.file("library_data.txt");
+    private final String MEMBER_FILE = DemoData.file("members.txt");
+    private final String USER_DATA_FILE = DemoData.file("user_data.txt");
 
     @FXML
     private void onChatButtonClick(ActionEvent event) {
@@ -340,6 +341,20 @@ public class HelloController {
     public void onLoginClick(ActionEvent event) {
         primaryStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         openPopup("login_popup.fxml", "Bookverse Login");
+    }
+
+    @FXML
+    public void onJoinDemoClick(ActionEvent event) {
+        primaryStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        try {
+            DemoData.start();
+        } catch (IOException e) {
+            showAlert(Alert.AlertType.ERROR, "Demo", "The demo library could not be created: " + e.getMessage());
+            return;
+        }
+        loggedInMemberName = DemoData.DEMO_EMAIL;
+        primaryStage.setTitle("Bookverse - Demo");
+        updateMainScene("hello-view.fxml");
     }
 
     @FXML
@@ -903,7 +918,7 @@ public class HelloController {
                 table1.setItems(bookList.filtered(book ->
                         book.getIssuedTo() != null &&
                                 book.getIssuedTo().equalsIgnoreCase(loggedInMemberName) &&
-                                (LocalDate.now().isAfter(book.getDueDate()) || book.getBookFine() > 0)
+                                (book.getBookFine() > 0 || (book.getDueDate() != null && LocalDate.now().isAfter(book.getDueDate())))
                 ));
                 table1.refresh();
             }
