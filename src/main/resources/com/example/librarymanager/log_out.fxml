@@ -1,191 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.paint.Color?>
-<?import javafx.scene.paint.LinearGradient?>
-<?import javafx.scene.paint.Stop?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.Rectangle?>
 
-<HBox fx:id="root_one" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="558.0" prefWidth="936.0" styleClass="root_one" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.librarymanager.HelloController">
+<!-- Welcome screen. Join Demo stays under (556, 502): the LiveNiro tour clicks there. -->
+<HBox fx:id="root_one" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="558.0" prefWidth="936.0" styleClass="welcome" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.librarymanager.HelloController">
    <children>
-      <Pane prefHeight="519.0" prefWidth="932.0">
+      <Pane prefHeight="558.0" prefWidth="936.0">
          <children>
-            <Label layoutX="109.0" layoutY="14.0" prefHeight="54.0" prefWidth="241.0" text="Bookverse" textFill="#caede9" translateX="-30.0">
-               <font>
-                  <Font name="Algerian" size="40.0" />
-               </font>
-            </Label>
-            <Pane layoutX="5.0" layoutY="14.0" prefHeight="69.0" prefWidth="68.0">
+            <Label layoutX="56.0" layoutY="32.0" styleClass="wordmark" text="BookVerse" />
+
+            <Label layoutX="54.0" layoutY="112.0" styleClass="hero-title" text="A small library,&#10;kept well." />
+            <Label layoutX="56.0" layoutY="294.0" prefWidth="400.0" styleClass="hero-sub" wrapText="true" text="Keep track of every book, member, loan and fine from one desktop app. Try it with a demo library before you sign up." />
+
+            <!-- the shelf -->
+            <Pane layoutX="492.0" layoutY="70.0">
                <children>
-                  <ImageView fitHeight="62.0" fitWidth="70.0" layoutY="6.0" opacity="0.7" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@icons/h.png" />
-                     </image>
-                  </ImageView>
+                  <Rectangle styleClass="book" x="0" y="104" width="30" height="196" fill="#E8A93B"/>
+                  <Rectangle styleClass="book-band" x="3" y="120" width="24" height="2"/>
+                  <Rectangle styleClass="book-band" x="3" y="278" width="24" height="2"/>
+                  <Rectangle styleClass="book-band" x="3" y="127" width="24" height="2"/>
+                  <Rectangle styleClass="book-band" x="3" y="271" width="24" height="2"/>
+                  <Rectangle styleClass="book" x="33" y="130" width="22" height="170" fill="#2F3E66"/>
+                  <Rectangle styleClass="book" x="58" y="76" width="36" height="224" fill="#2BB3A3"/>
+                  <Rectangle styleClass="book-band" x="61" y="92" width="30" height="2"/>
+                  <Rectangle styleClass="book-band" x="61" y="278" width="30" height="2"/>
+                  <Rectangle styleClass="book-band" x="61" y="99" width="30" height="2"/>
+                  <Rectangle styleClass="book-band" x="61" y="271" width="30" height="2"/>
+                  <Rectangle styleClass="book" x="97" y="118" width="26" height="182" fill="#C9D2EA"/>
+                  <Rectangle styleClass="book-band" x="100" y="134" width="20" height="2"/>
+                  <Rectangle styleClass="book-band" x="100" y="278" width="20" height="2"/>
+                  <Rectangle styleClass="book" x="126" y="94" width="32" height="206" fill="#A574EB"/>
+                  <Rectangle styleClass="book-band" x="129" y="110" width="26" height="2"/>
+                  <Rectangle styleClass="book-band" x="129" y="278" width="26" height="2"/>
+                  <Rectangle styleClass="book-band" x="129" y="117" width="26" height="2"/>
+                  <Rectangle styleClass="book-band" x="129" y="271" width="26" height="2"/>
+                  <Rectangle styleClass="book" x="161" y="142" width="20" height="158" fill="#3B4A75"/>
+                  <Rectangle styleClass="book" x="184" y="68" width="38" height="232" fill="#EF6F5E"/>
+                  <Rectangle styleClass="book-band" x="187" y="84" width="32" height="2"/>
+                  <Rectangle styleClass="book-band" x="187" y="278" width="32" height="2"/>
+                  <Rectangle styleClass="book-band" x="187" y="91" width="32" height="2"/>
+                  <Rectangle styleClass="book-band" x="187" y="271" width="32" height="2"/>
+                  <Rectangle styleClass="book" x="225" y="124" width="24" height="176" fill="#E8A93B"/>
+                  <Rectangle styleClass="book-band" x="228" y="140" width="18" height="2"/>
+                  <Rectangle styleClass="book-band" x="228" y="278" width="18" height="2"/>
+                  <Rectangle styleClass="book" x="252" y="86" width="30" height="214" fill="#5B93F2"/>
+                  <Rectangle styleClass="book-band" x="255" y="102" width="24" height="2"/>
+                  <Rectangle styleClass="book-band" x="255" y="278" width="24" height="2"/>
+                  <Rectangle styleClass="book-band" x="255" y="109" width="24" height="2"/>
+                  <Rectangle styleClass="book-band" x="255" y="271" width="24" height="2"/>
+                  <Rectangle styleClass="book" x="285" y="112" width="22" height="188" fill="#2F3E66"/>
+                  <Rectangle styleClass="book-band" x="288" y="128" width="16" height="2"/>
+                  <Rectangle styleClass="book-band" x="288" y="278" width="16" height="2"/>
+                  <Rectangle styleClass="book" x="328" y="110" width="30" height="190" fill="#A574EB" rotate="-14"/>
+                  <Pane layoutX="-14.0" layoutY="300.0" prefHeight="10.0" prefWidth="416.0" styleClass="plank" />
                </children>
             </Pane>
-            <Label layoutX="109.0" layoutY="53.0" prefHeight="34.0" prefWidth="206.0" text="Library Management" textFill="#cbefeb" translateX="-27.0">
-               <font>
-                  <Font name="Bookman Old Style" size="16.0" />
-               </font>
-            </Label>
-            <ImageView fitHeight="137.0" fitWidth="138.0" layoutX="374.0" layoutY="53.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@icons/Screenshot_2026-02-19_083955-removebg-preview.png" />
-               </image>
-            </ImageView>
-            <!-- Centre column: a centred stack, so text is never cut off when a font is missing
-                 (the Office fonts below fall back to wider ones on Linux, macOS and Windows without Office). -->
-            <VBox alignment="TOP_CENTER" layoutY="188.0" prefWidth="880.0">
-               <children>
-                  <HBox alignment="CENTER" spacing="2.0">
-                     <children>
-                        <ImageView fitHeight="41.0" fitWidth="39.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@icons/2419-9ff351c8d3c2dcbe30da81041c911438a6559890b83490e3a1fd55f8e3b4fc06-removebg-preview.png" />
-                           </image>
-                        </ImageView>
-                        <Label text="Version 1.0 Now Live" textFill="#cbefeb">
-                           <font>
-                              <Font name="Britannic Bold" size="19.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </HBox>
-                  <Label text="Library Management ">
-                     <VBox.margin>
-                        <Insets top="-4" />
-                     </VBox.margin>
-                     <font>
-                        <Font name="Century Gothic Bold" size="35.0" />
-                     </font>
-                     <textFill>
-                        <LinearGradient endX="1.0" endY="1.0">
-                           <stops>
-                              <Stop>
-                                 <color>
-                                    <Color red="0.7960784435272217" green="0.9372549057006836" blue="0.9215686321258545" />
-                                 </color>
-                              </Stop>
-                              <Stop offset="1.0">
-                                 <color>
-                                    <Color red="0.7461555004119873" green="0.9298245906829834" blue="0.9083964824676514" opacity="0.9700000286102295" />
-                                 </color>
-                              </Stop>
-                           </stops>
-                        </LinearGradient>
-                     </textFill>
-                  </Label>
-                  <Label text="Reimagined">
-                     <VBox.margin>
-                        <Insets top="-8" />
-                     </VBox.margin>
-                     <font>
-                        <Font name="Century Gothic Bold" size="35.0" />
-                     </font>
-                     <textFill>
-                        <LinearGradient endX="1.0" endY="1.0">
-                           <stops>
-                              <Stop>
-                                 <color>
-                                    <Color red="0.7960784435272217" green="0.9372549057006836" blue="0.9215686321258545" />
-                                 </color>
-                              </Stop>
-                              <Stop offset="1.0">
-                                 <color>
-                                    <Color red="0.7461555004119873" green="0.9298245906829834" blue="0.9083964824676514" opacity="0.9700000286102295" />
-                                 </color>
-                              </Stop>
-                           </stops>
-                        </LinearGradient>
-                     </textFill>
-                  </Label>
-                  <Label text="A modern, secure and scalable platform for managing libraries." textFill="#caede9f7">
-                     <VBox.margin>
-                        <Insets top="10" />
-                     </VBox.margin>
-                     <font>
-                        <Font name="Candara" size="22.0" />
-                     </font>
-                  </Label>
-                  <Label text="From donating books to issue -return of books-everything in one place!!" textFill="#caede9f7">
-                     <VBox.margin>
-                        <Insets top="12" />
-                     </VBox.margin>
-                     <font>
-                        <Font name="Candara" size="14.0" />
-                     </font>
-                  </Label>
-                  <!-- Labels right-aligned, buttons in one column, so Log In and Sign up line up. -->
-                  <GridPane alignment="CENTER" hgap="10.0" vgap="22.0">
-                     <VBox.margin>
-                        <Insets top="22.0" />
-                     </VBox.margin>
-                     <children>
-                        <Label GridPane.halignment="RIGHT" GridPane.rowIndex="0" text="Already Have an account??" textFill="#caede9f7">
-                           <font>
-                              <Font name="Calisto MT Bold" size="16.0" />
-                           </font>
-                        </Label>
-                        <Button GridPane.columnIndex="1" GridPane.rowIndex="0" mnemonicParsing="false" onAction="#onLoginClick" prefHeight="26.0" prefWidth="112.0" styleClass="add" text="Log In">
-                           <font>
-                              <Font name="Algerian" size="12.0" />
-                           </font>
-                           <textFill>
-                              <LinearGradient endX="0.897727243828051" endY="1.0" startX="0.8939393948424946" startY="0.2803030158534195">
-                                 <stops>
-                                    <Stop>
-                                       <color>
-                                          <Color red="1.0" green="1.0" blue="1.0" />
-                                       </color>
-                                    </Stop>
-                                    <Stop offset="1.0">
-                                       <color>
-                                          <Color red="0.7208144068717957" green="0.9122806787490845" blue="0.8899429440498352" opacity="0.9700000286102295" />
-                                       </color>
-                                    </Stop>
-                                 </stops>
-                              </LinearGradient>
-                           </textFill>
-                        </Button>
-                        <Label GridPane.halignment="RIGHT" GridPane.rowIndex="1" text="Don't Have an account??" textFill="#caede9f7">
-                           <font>
-                              <Font name="Calisto MT Bold" size="16.0" />
-                           </font>
-                        </Label>
-                        <Button GridPane.columnIndex="1" GridPane.rowIndex="1" mnemonicParsing="false" onAction="#onSignUpClick" prefHeight="26.0" prefWidth="112.0" styleClass="add" text="Sign up" textFill="WHITE">
-                           <font>
-                              <Font name="Algerian" size="12.0" />
-                           </font>
-                        </Button>
-                        <Label GridPane.halignment="RIGHT" GridPane.rowIndex="2" text="Just looking around??" textFill="#caede9f7">
-                           <font>
-                              <Font name="Calisto MT Bold" size="16.0" />
-                           </font>
-                        </Label>
-                        <!-- Opens a full demo library (its own files, reset every time) without an account. -->
-                        <Button fx:id="btn_join_demo" GridPane.columnIndex="1" GridPane.rowIndex="2" mnemonicParsing="false" onAction="#onJoinDemoClick" prefHeight="26.0" prefWidth="112.0" styleClass="add" text="Join Demo" textFill="WHITE">
-                           <font>
-                              <Font name="Algerian" size="12.0" />
-                           </font>
-                        </Button>
-                     </children>
-                  </GridPane>
-               </children>
-            </VBox>
-            <ImageView fitHeight="188.0" fitWidth="318.0" layoutX="630.0" layoutY="367.0" opacity="0.32" pickOnBounds="true" preserveRatio="true" translateX="4.0" translateY="3.0">
-               <image>
-                  <Image url="@icons/book-and-reading-statistics-min-removebg-preview.png" />
-               </image>
-            </ImageView>
+
+            <Label layoutX="446.0" layoutY="452.0" styleClass="hero-hint" text="A sample library that resets each time you open it." />
+            <!-- Opens a full demo library (its own files, reset every time) without an account.
+                 Listed first so it gets the initial keyboard focus. -->
+            <Button fx:id="btn_join_demo" layoutX="446.0" layoutY="482.0" mnemonicParsing="false" onAction="#onJoinDemoClick" prefHeight="44.0" prefWidth="230.0" styleClass="primary,big" text="Try the demo library" />
+            <Button layoutX="56.0" layoutY="482.0" mnemonicParsing="false" onAction="#onLoginClick" prefHeight="44.0" prefWidth="104.0" styleClass="secondary" text="Log in" />
+            <Button layoutX="172.0" layoutY="482.0" mnemonicParsing="false" onAction="#onSignUpClick" prefHeight="44.0" prefWidth="150.0" styleClass="secondary" text="Create account" />
          </children>
       </Pane>
    </children>
