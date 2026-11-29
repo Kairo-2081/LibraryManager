@@ -29,8 +29,8 @@ files, so there is nothing to install but Java.
 <b>1 · Welcome</b>
 </td>
 <td width="50%" valign="top" align="center">
-<img src=".liveniro/demo-02-log-in.gif" alt="2. Log in, recorded by LiveNiro" width="100%"><br>
-<b>2 · Log in</b>
+<img src=".liveniro/demo-02-join-the-demo.gif" alt="2. Join the demo, recorded by LiveNiro" width="100%"><br>
+<b>2 · Join the demo</b>
 </td>
 </tr>
 <tr>
@@ -65,7 +65,7 @@ files, so there is nothing to install but Java.
 </tr>
 </table>
 <p align="center">
-  <a href=".liveniro/demo-tour.mp4"><b>▶ Watch the full walkthrough</b></a> (MP4 · 0:31 · chapters)
+  <a href=".liveniro/demo-tour.mp4"><b>▶ Watch the full walkthrough</b></a> (MP4 · 0:32 · chapters)
   <br><sub>Recorded automatically by <a href="https://github.com/Kairo-2081/LiveNiro">LiveNiro</a> on every push</sub>
 </p>
 <!-- liveniro:end -->
