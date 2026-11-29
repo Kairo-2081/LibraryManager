@@ -918,7 +918,7 @@ public class HelloController {
                 table1.setItems(bookList.filtered(book ->
                         book.getIssuedTo() != null &&
                                 book.getIssuedTo().equalsIgnoreCase(loggedInMemberName) &&
-                                (LocalDate.now().isAfter(book.getDueDate()) || book.getBookFine() > 0)
+                                (book.getBookFine() > 0 || (book.getDueDate() != null && LocalDate.now().isAfter(book.getDueDate())))
                 ));
                 table1.refresh();
             }
