@@ -143,6 +143,9 @@ public class HelloController {
         if (btn_user_profile != null) setupProfileMenu();
 
 
+        // Inventory, Issue and Return all show the Status column as a coloured tag.
+        if (status != null) status.setCellFactory(col -> new StatusCell<>());
+
         if (inventoryTable != null) {
             book_id.setCellValueFactory(new PropertyValueFactory<>("id"));
             book_name.setCellValueFactory(new PropertyValueFactory<>("name"));
