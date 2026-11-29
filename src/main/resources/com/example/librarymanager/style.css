@@ -55,7 +55,6 @@
 /* ---------- Text ---------- */
 
 .label { -fx-text-fill: -text; }
-.text  { -fx-fill: -text; }
 
 .h1 {
     -fx-font-family: "Instrument Serif";
