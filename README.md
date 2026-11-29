@@ -17,7 +17,7 @@ files, so there is nothing to install but Java.
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 <a href="https://desktop-k2o54k0.tail3a969c.ts.net/run?repo=Kairo-2081/LibraryManager"><img src="https://img.shields.io/badge/%E2%96%B6%20Run%20it%20live-in%20your%20browser-ef476f?style=for-the-badge" alt="Run it live in your browser" /></a><br>
-<sub>Opens the real app in your browser through <a href="https://github.com/Kairo-2081/LiveNiro">LiveNiro</a>: click <b>Join Demo</b> to look around a full library, no account needed.<br>It runs on the author's own PC, so it is online only when that PC is.</sub>
+<sub>Opens the real app in your browser through <a href="https://github.com/Kairo-2081/LiveNiro">LiveNiro</a>: click <b>Try the demo library</b> to look around a full library, no account needed.<br>It runs on the author's own PC, so it is online only when that PC is.</sub>
 
 [Screens](#screens) ·
 [Flows](#flows) ·
@@ -106,7 +106,7 @@ about 1,400 lines of Java plus FXML views and one stylesheet.
 | **Borrowing rules** | At most 3 books out per member, and no new issue while the total due is above 1000 TK |
 | **Fines** | 60 TK per overdue day; the fine freezes on return and can be paid in part or in full, never over |
 | **Chat** | A socket chat server on port 12345 with one handler thread per client |
-| **Try it** | **Join Demo** on the welcome screen opens a full demo library (36 books, 12 members, loans, overdue books and fines) without an account |
+| **Try it** | **Try the demo library** on the welcome screen opens a full demo library (36 books, 12 members, loans, overdue books and fines) without an account |
 | **Screens** | Welcome, dashboard, inventory, issue, return, members, chat and pop-ups for login, sign-up and cards |
 | **Licence** | MIT |
 
@@ -208,7 +208,7 @@ down from the Return screen.
 
 ## Using the app
 
-**Just want to look around?** Click **Join Demo** on the welcome screen. You are
+**Just want to look around?** Click **Try the demo library** on the welcome screen. You are
 signed in as *Demo Reader* in a library that is already busy, with books out
 with other members, some of them late, and fines waiting to be paid. You hold
 two books:
@@ -220,7 +220,7 @@ two books:
 | 1984 | `B103` | Already returned late: pay its 120 TK fine on the Return screen |
 
 Free books to issue start at `B115` (The Hobbit). The demo has its own data files
-in `bookverse-demo/`, created fresh every time you click Join Demo, so you can't
+in `bookverse-demo/`, created fresh every time you open the demo library, so you can't
 break anything and your real data is never touched.
 
 To use it for real:
@@ -251,7 +251,7 @@ Example book lines:
 102,Emma,Jane Austen,Issued,3,2026-04-08,2026-04-14,0.0,jane@example.com
 ```
 
-The data files in the repository hold a few sample records. **Join Demo** never
+The data files in the repository hold a few sample records. **The demo library** never
 reads or writes them: it creates its own copies in `bookverse-demo/` (ignored by
 Git), resets them on every click, and the app uses them until it closes. Passwords in `user_data.txt` are plain text.
 
