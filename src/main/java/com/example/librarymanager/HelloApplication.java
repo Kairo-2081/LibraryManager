@@ -10,7 +10,6 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        Fonts.load();
 
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("log_out.fxml"));
 

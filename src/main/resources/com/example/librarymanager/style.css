@@ -1,520 +1,339 @@
-/*
- * BookVerse: the bookshelf theme.
- *
- * The room is dark navy, the sidebar is a pile of book spines, and each section
- * owns one spine colour. That colour (-accent) follows you into its screen:
- * primary buttons, focus rings, progress bars and the selected table row.
- *
- * Type: Instrument Serif for titles and big numbers, IBM Plex Sans for the rest.
- * Both are bundled in fonts/ and loaded by Fonts.java before any screen opens.
- */
 
-/* ---------- Tokens ---------- */
-/* Note: JavaFX 11 cannot chain a looked-up colour defined on a child node to one
-   defined on the root, so per-section values below repeat the hex codes. */
-
-.root {
-    -ink: #151F37;          /* the room */
-    -shelf: #0F1729;        /* the sidebar, the darkest wood */
-    -panel: #1F2B4A;        /* cards and tables */
-    -panel-hi: #283760;     /* hover, quiet buttons */
-    -field: #1A2542;        /* inputs */
-    -line: rgba(154, 166, 198, 0.18);
-    -text: #EEF1FA;
-    -muted: #9AA6C6;
-    -faint: #6E7AA0;
-
-    /* one spine colour per section */
-    -ochre: #E8A93B;        /* Dashboard */
-    -teal: #2BB3A3;         /* Inventory */
-    -plum: #A574EB;         /* Members */
-    -coral: #EF6F5E;        /* Issue */
-    -cobalt: #5B93F2;       /* Return */
-    -accent: #E8A93B;
-    -on-accent: #10182B;    /* text on a spine */
-
-    /* let Modena's built-in controls (menus, date picker, scroll bars) match */
-    -fx-base: #1F2B4A;
-    -fx-background: #151F37;
-    -fx-control-inner-background: #1A2542;
-    -fx-accent: -accent;
-    -fx-focus-color: -accent;
-    -fx-faint-focus-color: transparent;
-
-    -fx-font-family: "IBM Plex Sans";
-    -fx-font-size: 13px;
-    -fx-background-color: -ink;
+.root{
+    -fx-background-color: #E0E0E0;
 }
 
-.screen-dashboard { -accent: #E8A93B; }
-.screen-inventory { -accent: #2BB3A3; }
-.screen-members   { -accent: #A574EB; }
-.screen-issue     { -accent: #EF6F5E; }
-.screen-return    { -accent: #5B93F2; }
-
-/* ---------- Text ---------- */
-
-.label { -fx-text-fill: -text; }
-
-.h1 {
-    -fx-font-family: "Instrument Serif";
-    -fx-font-size: 36px;
-}
-.h2 {
-    -fx-font-family: "Instrument Serif";
-    -fx-font-size: 25px;
-}
-.h3 {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-}
-.body  { -fx-font-size: 13.5px; }
-.small { -fx-font-size: 11.5px; -fx-text-fill: -muted; }
-.muted { -fx-text-fill: -muted; }
-.italic {
-    -fx-font-family: "Instrument Serif";
-    -fx-font-style: italic;
-    -fx-font-size: 17px;
-    -fx-text-fill: -muted;
+.root_one{
+    -fx-background-color: #E0E0E0;
 }
 
-/* ---------- Buttons ---------- */
+.side_ankerpane{
+    -fx-background-color: linear-gradient(to right, #48A89A, #00524D);
+    -fx-text-fill: white;
+}
 
-.button {
-    -fx-background-color: -panel-hi;
-    -fx-background-radius: 4;
-    -fx-background-insets: 0;
-    -fx-border-color: transparent;
-    -fx-border-radius: 4;
-    -fx-border-width: 1.5;
-    -fx-text-fill: -text;
-    -fx-font-size: 13px;
-    -fx-padding: 6 14;
+.inner_pane{
+    -fx-background-color: #CBEFEB;
+    -fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #00524D;
+}
+
+.most_inner_pane{
+    -fx-background-color: #CBEFEB;
+    /*-fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #748CF1;*/
+}
+
+.btn_dashboard{
+    -fx-background-color: #CBEFEB;
+    /*-fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #748CF1;*/
+}
+
+.btn_inventory{
+    -fx-background-color: #CBEFEB;
+    /*-fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #748CF1;*/
+}
+
+.btn_members{
+    -fx-background-color: #CBEFEB;
+    /*-fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #748CF1;*/
+}
+
+.btn_issue{
+    -fx-background-color: #CBEFEB;
+    /*-fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #748CF1;*/
+}
+
+.btn_return{
+    -fx-background-color: #CBEFEB;
+    /*-fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #748CF1;*/
+}
+
+.head{
+    -fx-background-color: #CBEFEB;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+}
+
+.txt_search{
+    -fx-background-color: #EEEEEE;
+    -fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #48A89A;
+}
+
+.pane_one{
+    -fx-background-color:#48A89A;
+    -fx-background-radius:20px;
+    -fx-text-fill: #CBEFEB;
+    /*-fx-border-width:2px 2px 2px 2px;
+
+
+    -fx-border-style:solid;
+    -fx-border-color:#748CF1;*/
+}
+
+.pane_one1{
+    -fx-background-color: linear-gradient(to bottom, #48A89A, #00524D);
+    -fx-text-fill: white;
+    /*-fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:30px;
+    -fx-background-radius:30px;
+    -fx-border-style:solid;
+    -fx-border-color:#748CF1;*/
+}
+
+.pane_two{
+    -fx-background-color:#FD9999;
+    -fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:30px;
+    -fx-background-radius:30px;
+    -fx-border-style:solid;
+    -fx-border-color:#EEEEEE;
+}
+
+.pane_three{
+    -fx-background-color:#353A56;
+    -fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:30px;
+    -fx-background-radius:30px;
+    -fx-border-style:solid;
+    -fx-border-color:#353A56;
+}
+
+.pane_23{
+    -fx-background-color:#748CF1;
+    -fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:15px;
+    -fx-background-radius:15px;
+    -fx-border-style:solid;
+    -fx-border-color:#748CF1;
+}
+.book_id {
+    -fx-font-family: Algerian;
+    -fx-font-size: 16;
+    -fx-background-color: #CBEFEB;
+    -fx-border-radius: 2px;
+    -fx-border-style:solid;
+
+}
+
+.table{
+    -fx-border-color: #355470;
+    -fx-background-color: #48A89A;
+    -fx-text-alignment: center;
+    -fx-text-fill: black;
+    /*-fx-border-radius:5px;
+    -fx-border-width:2px 2px 2px 2px;
+    -fx-background-radius:5px;
+    -fx-border-style:solid;*/
+
+}
+/* This targets the text inside the cell more aggressively */
+.table-row-cell .table-cell {
+    -fx-text-fill: #000000 !important;
+}
+
+/* Ensure the text is not 'greyed out' when the row is selected */
+.table-view:focused .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #000000 !important;
+}
+
+.book_name{
+        -fx-font-family: Algerian;
+        -fx-font-size: 16;
+        -fx-background-color: #CBEFEB;
+        -fx-border-radius: 2px;
+        -fx-border-style:solid;
+}
+
+.author{
+        -fx-font-family: Algerian;
+        -fx-font-size: 16;
+        -fx-background-color: #CBEFEB;
+        -fx-border-radius: 2px;
+        -fx-border-style:solid;
+
+}
+
+.status{
+    -fx-font-family: Algerian;
+    -fx-font-size: 16;
+    -fx-background-color: #CBEFEB;
+    -fx-border-radius: 2px;
+    -fx-border-style:solid;
+    -fx-text-fill:black;
+    /*-fx-background-radius: 2px;
+
+    -fx-border-color: #040303;*/
+
+}
+
+.id{
+    -fx-background-color: #EEEEEE;
+    -fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #48A89A;
+}
+
+.auth{
+    -fx-background-color: #EEEEEE;
+    -fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #48A89A;
+}
+
+.id{
+    -fx-background-color: #EEEEEE;
+    -fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #748CF1;
+}
+
+.name{
+    -fx-background-color: #EEEEEE;
+    -fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;
+    -fx-border-color: #48A89A;
+}
+
+.add{
+    -fx-font-family: Algerian;
+    -fx-font-size: 16;
+    -fx-background-color: #48A89A;
+    /*-fx-border-radius: 50px;
+    -fx-background-radius: 50px;
+    -fx-border-style:solid;
+    -fx-border-color: #040303;*/
     -fx-cursor: hand;
 }
-.button:hover   { -fx-background-color: derive(-panel-hi, 14%); }
-.button:pressed { -fx-background-color: derive(-panel-hi, -10%); }
-.button:focused { -fx-border-color: -accent; }
 
-/* the one thing to do on a screen */
-.add,
-.primary {
-    -fx-background-color: -accent;
-    -fx-text-fill: -on-accent;
-    -fx-font-weight: bold;
-}
-.add:hover,
-.primary:hover   { -fx-background-color: derive(-accent, 14%); }
-.add:pressed,
-.primary:pressed { -fx-background-color: derive(-accent, -12%); }
-.add:focused,
-.primary:focused { -fx-border-color: -text; }
 
-.secondary {
-    -fx-background-color: transparent;
-    -fx-border-color: -line;
-    -fx-text-fill: -text;
-}
-.secondary:hover { -fx-background-color: -panel; -fx-border-color: -muted; }
-
-.chip {
-    -fx-background-color: transparent;
-    -fx-border-color: -line;
-    -fx-background-radius: 14;
-    -fx-border-radius: 14;
-    -fx-text-fill: -muted;
-    -fx-padding: 4 14;
-}
-.chip:hover { -fx-background-color: -panel; -fx-border-color: -accent; -fx-text-fill: -text; }
-
-.link-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: -muted;
-    -fx-underline: true;
-}
-.link-button:hover { -fx-background-color: transparent; -fx-text-fill: -text; }
-
-.big { -fx-font-size: 16px; }
-
-/* ---------- The shelf (sidebar) ---------- */
-
-.root_one,
-.side_ankerpane {
-    -fx-background-color: -shelf;
-}
-.side_ankerpane {
-    -fx-border-color: transparent -line transparent transparent;
-    -fx-border-width: 0 1 0 0;
-}
-.inner_pane { -fx-background-color: transparent; }
-
-.wordmark {
-    -fx-font-family: "Instrument Serif";
-    -fx-font-size: 33px;
-    -fx-text-fill: -text;
-}
-.wordmark-sub {
-    -fx-font-size: 11.5px;
-    -fx-text-fill: -faint;
+.add:hover {
+    -fx-background-color: #2ec7cc;
 }
 
-/* Each nav button is a book lying on its side: a coloured spine with two gilt
-   bands near the head, a little shading, and a slightly different length. */
-.spine {
-    -spine: #283760;
-    -fx-background-color:
-        -spine,
-        rgba(255, 255, 255, 0.55), -spine,
-        rgba(255, 255, 255, 0.55), -spine,
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.16), transparent 45%, rgba(0, 0, 0, 0.22));
-    -fx-background-insets: 0, 0 0 0 12, 0 0 0 14, 0 0 0 18, 0 0 0 20, 0;
-    -fx-background-radius: 2 6 6 2;
-    -fx-border-color: transparent;
-    -fx-text-fill: -on-accent;
-    -fx-font-size: 15px;
-    -fx-font-weight: bold;
-    -fx-alignment: center-left;
-    -fx-padding: 0 0 0 32;
-    -fx-pref-height: 54px;
-    -fx-opacity: 0.72;
-    -fx-cursor: hand;
+.btn_dashboard:hover{
+    -fx-background-color: #2ec7cc;
 }
-.spine:hover   { -fx-opacity: 0.92; }
-.spine:focused { -fx-opacity: 0.92; }
-
-/* The section you are in is pulled half out of the pile. */
-.spine.active {
-    -fx-opacity: 1;
-    -fx-translate-x: 16;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 16, 0.25, 4, 4);
+.btn_inventory:hover{
+    -fx-background-color: #2ec7cc;
+}
+.btn_members:hover{
+    -fx-background-color: #2ec7cc;
+}
+.btn_issue:hover{
+    -fx-background-color: #2ec7cc;
+}
+.btn_return:hover{
+    -fx-background-color: #2ec7cc;
 }
 
-.spine-dashboard { -spine: #E8A93B;  -fx-pref-width: 172px; }
-.spine-inventory { -spine: #2BB3A3;   -fx-pref-width: 186px; }
-.spine-members   { -spine: #A574EB;   -fx-pref-width: 164px; }
-.spine-issue     { -spine: #EF6F5E;  -fx-pref-width: 192px; }
-.spine-return    { -spine: #5B93F2; -fx-pref-width: 178px; }
-
-.plank {
-    -fx-background-color: #2A1E16, #6B4A33, #573B28;
-    -fx-background-insets: 0, 0 0 2 0, 3 0 2 0;
-    -fx-background-radius: 2;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 4);
+.memname{
+    -fx-font-family: Algerian;
+    -fx-font-size: 16;
+    -fx-background-color: #CBEFEB;
+    -fx-border-radius: 2px;
+    -fx-border-style:solid;
+    -fx-text-fill:black;
 }
 
-/* ---------- Page frame ---------- */
-
-.pane_one1 { -fx-background-color: -ink; }
-
-.head {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent transparent -line transparent;
-    -fx-border-width: 0 0 1 0;
-}
-.page-title {
-    -fx-font-family: "Instrument Serif";
-    -fx-font-size: 40px;
-    -fx-text-fill: -text;
-}
-.page-sub {
-    -fx-font-size: 12px;
-    -fx-text-fill: -muted;
+.prof{
+    -fx-font-family: Algerian;
+    -fx-font-size: 16;
+    -fx-background-color: #CBEFEB;
+    -fx-border-radius: 2px;
+    -fx-border-style:solid;
+    -fx-text-fill:black;
 }
 
-.account {
-    -fx-background-color: transparent;
-    -fx-border-color: -line;
-    -fx-border-radius: 16;
-    -fx-background-radius: 16;
-    -fx-text-fill: -muted;
-    -fx-font-size: 12.5px;
-    -fx-padding: 6 14;
-    -fx-cursor: hand;
-}
-.account:hover,
-.account:focused {
-    -fx-border-color: -accent;
-    -fx-text-fill: -text;
+.iss{
+        -fx-font-family: Algerian;
+        -fx-font-size: 16;
+        -fx-background-color: #CBEFEB;
+        -fx-border-radius: 2px;
+        -fx-border-style:solid;
+        -fx-text-fill:black;
 }
 
-/* ---------- Cards ---------- */
-
-/* A card reads like a book face-on: a narrow coloured spine on its left edge. */
-.pane_one,
-.card {
-    -card-color: rgba(154, 166, 198, 0.18);
-    -fx-background-color: -card-color, -panel;
-    -fx-background-insets: 0, 0 0 0 4;
-    -fx-background-radius: 6, 0 6 6 0;
+.cont{
+       -fx-font-family: Algerian;
+       -fx-font-size: 16;
+       -fx-background-color: #CBEFEB;
+       -fx-border-radius: 2px;
+       -fx-border-style:solid;
+       -fx-text-fill:black;
 }
-.stat-issues  { -card-color: #E8A93B; }
-.stat-returns { -card-color: #2BB3A3; }
-.stat-fines   { -card-color: #EF6F5E; }
-.stat-gifts   { -card-color: #A574EB; }
-.stat-dues    { -card-color: #5B93F2; }
-
-.stat-num {
-    -fx-font-family: "Instrument Serif";
-    -fx-font-size: 36px;
-    -fx-text-fill: -text;
-}
-.stat-label {
-    -fx-font-size: 13px;
-    -fx-text-fill: -muted;
-}
-
-.progress-bar { -fx-padding: 0; -fx-pref-height: 5px; -fx-max-height: 5px; }
-.progress-bar > .track {
-    -fx-background-color: rgba(255, 255, 255, 0.08);
-    -fx-background-insets: 0;
-    -fx-background-radius: 3;
-}
-.progress-bar > .bar {
-    -fx-background-color: -accent;
-    -fx-background-insets: 0;
-    -fx-background-radius: 3;
-    -fx-padding: 2.5;
+.address{
+    -fx-font-family: Algerian;
+    -fx-font-size: 16;
+    -fx-background-color: #CBEFEB;
+    -fx-border-radius: 2px;
+    -fx-border-style:solid;
+    -fx-text-fill:black;
+   /* -fx-font-family: Algerian;
+    -fx-font-size: 16;
+    -fx-background-color: #4eb0ff;
+    -fx-border-radius: 2px;
+    -fx-background-radius: 2px;
+    -fx-border-style:solid;
+    -fx-border-color: #040303;
+    -fx-text-fill: white!important;*/
 }
 
-/* a progress bar takes its card's spine colour */
-.stat-issues  .progress-bar > .bar { -fx-background-color: #E8A93B; }
-.stat-returns .progress-bar > .bar { -fx-background-color: #2BB3A3; }
-.stat-fines   .progress-bar > .bar { -fx-background-color: #EF6F5E; }
-.stat-dues    .progress-bar > .bar { -fx-background-color: #5B93F2; }
-
-.suggestion { -fx-cursor: hand; }
-.suggestion:hover { -fx-background-color: -accent, -panel-hi; }
-
-.rules-item { -fx-font-size: 13.5px; -fx-text-fill: -muted; }
-
-/* ---------- Inputs ---------- */
-
-.text-field,
-.password-field {
-    -fx-background-color: -field;
-    -fx-background-radius: 4;
-    -fx-background-insets: 0;
-    -fx-border-color: -line;
-    -fx-border-radius: 4;
-    -fx-border-width: 1;
-    -fx-text-fill: -text;
-    -fx-prompt-text-fill: -faint;
-    -fx-highlight-fill: derive(-accent, -30%);
-    -fx-highlight-text-fill: -text;
-    -fx-font-size: 13px;
-    -fx-padding: 6 10;
-}
-.text-field:focused,
-.password-field:focused { -fx-border-color: -accent; }
-
-.date-picker {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-padding: 0;
-}
-.date-picker > .text-field { -fx-background-radius: 4 0 0 4; -fx-border-radius: 4 0 0 4; }
-.date-picker > .arrow-button {
-    -fx-background-color: -panel-hi;
-    -fx-background-radius: 0 4 4 0;
-    -fx-background-insets: 0;
-    -fx-padding: 0 10;
-}
-.date-picker > .arrow-button > .arrow { -fx-background-color: -text; }
-
-/* ---------- Tables, read like a shelf list ---------- */
-
-.table-view {
-    -fx-background-color: -panel;
-    -fx-background-radius: 6;
-    -fx-background-insets: 0;
-    -fx-border-color: -line;
-    -fx-border-radius: 6;
-    -fx-padding: 0;
-    -fx-table-cell-border-color: transparent;
-    -fx-table-header-border-color: transparent;
-}
-.table-view:focused { -fx-border-color: -line; -fx-background-insets: 0; }
-.table-view .column-header-background {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent transparent -line transparent;
-    -fx-border-width: 0 0 1 0;
-}
-.table-view .column-header,
-.table-view .filler {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-size: 34px;
-}
-.table-view .column-header .label {
-    -fx-text-fill: -muted;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-alignment: center-left;
-    -fx-padding: 0 0 0 12;
-}
-.table-view .column-header .arrow { -fx-background-color: -muted; }
-.table-view .placeholder .label { -fx-text-fill: -faint; }
-.table-view .corner { -fx-background-color: transparent; }
-
-.table-row-cell {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-border-color: transparent transparent rgba(154, 166, 198, 0.08) transparent;
-    -fx-border-width: 0 0 1 0;
-    -fx-cell-size: 32px;
-    -fx-text-fill: -text;
-}
-.table-row-cell:empty { -fx-border-color: transparent; }
-.table-row-cell:filled:hover { -fx-background-color: rgba(255, 255, 255, 0.035); }
-.table-row-cell:filled:selected,
-.table-view:focused .table-row-cell:filled:selected {
-    -fx-background-color: -accent, -panel-hi;
-    -fx-background-insets: 0, 0 0 0 3;
-}
-.table-cell {
-    -fx-text-fill: -text;
-    -fx-font-size: 13px;
-    -fx-padding: 0 0 0 12;
-    -fx-alignment: center-left;
-    -fx-border-color: transparent;
-}
-.table-row-cell:filled:selected .table-cell { -fx-text-fill: -text; }
-
-/* status tags in the Status column (StatusCell.java) */
-.tag {
-    -fx-background-radius: 10;
-    -fx-padding: 2 9;
-    -fx-font-size: 11.5px;
-    -fx-font-weight: bold;
-}
-.tag-available { -fx-background-color: rgba(43, 179, 163, 0.18);  -fx-text-fill: #63D8C8; }
-.tag-issued    { -fx-background-color: rgba(232, 169, 59, 0.18);  -fx-text-fill: #F2C169; }
-.tag-overdue   { -fx-background-color: rgba(239, 111, 94, 0.20);  -fx-text-fill: #F79483; }
-.tag-due       { -fx-background-color: rgba(91, 147, 242, 0.18);  -fx-text-fill: #93B8F8; }
-
-/* ---------- Scroll bars, menus, text areas ---------- */
-
-.scroll-bar { -fx-background-color: transparent; -fx-padding: 1; }
-.scroll-bar > .thumb {
-    -fx-background-color: rgba(154, 166, 198, 0.32);
-    -fx-background-radius: 4;
-    -fx-background-insets: 2;
-}
-.scroll-bar > .thumb:hover { -fx-background-color: rgba(154, 166, 198, 0.5); }
-.scroll-bar > .track,
-.scroll-bar > .track-background { -fx-background-color: transparent; }
-.scroll-bar > .increment-button,
-.scroll-bar > .decrement-button { -fx-background-color: transparent; -fx-padding: 0; }
-.scroll-bar > .increment-button > .increment-arrow,
-.scroll-bar > .decrement-button > .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
-
-.context-menu {
-    -fx-background-color: -panel;
-    -fx-background-radius: 6;
-    -fx-border-color: -line;
-    -fx-border-radius: 6;
-    -fx-padding: 4;
-}
-.menu-item { -fx-background-radius: 4; -fx-padding: 6 14; }
-.menu-item .label { -fx-text-fill: -text; }
-.menu-item:focused { -fx-background-color: -panel-hi; }
-.separator-menu-item .line { -fx-border-color: -line transparent transparent transparent; }
-
-.text-area {
-    -fx-background-color: -line, -field;
-    -fx-background-insets: 0, 1;
-    -fx-background-radius: 6;
-    -fx-text-fill: -text;
-    -fx-font-size: 14px;
-    -fx-highlight-fill: derive(-accent, -30%);
-}
-.text-area .content {
-    -fx-background-color: -field;
-    -fx-background-radius: 6;
-    -fx-padding: 10 14;
-}
-.text-area:focused { -fx-background-color: -accent, -field; }
-
-/* ---------- Welcome screen ---------- */
-
-.welcome { -fx-background-color: -ink; }
-.hero-title {
-    -fx-font-family: "Instrument Serif";
-    -fx-font-size: 60px;
-    -fx-text-fill: -text;
-    -fx-line-spacing: -10;
-}
-.hero-sub {
-    -fx-font-size: 16px;
-    -fx-text-fill: -muted;
-    -fx-line-spacing: 4;
-}
-.hero-hint { -fx-font-size: 12px; -fx-text-fill: -faint; }
-
-/* the decorative shelf on the welcome screen */
-.book {
-    -fx-arc-width: 4;
-    -fx-arc-height: 4;
-}
-.book-band { -fx-fill: rgba(255, 255, 255, 0.5); }
-
-/* ---------- Pop-ups and cards ---------- */
-
-.popup {
-    -fx-background-color: -ink;
-    -fx-border-color: -accent transparent transparent transparent;
-    -fx-border-width: 4 0 0 0;
-    -fx-padding: 28 40 28 40;
-}
-.popup-title {
-    -fx-font-family: "Instrument Serif";
-    -fx-font-size: 34px;
-    -fx-text-fill: -text;
-}
-.field-label {
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-text-fill: -muted;
+.root_one{
+    -fx-background-color: linear-gradient(to bottom, #48A89A, #00524D);
+    /*-fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;*/
 }
 
-.id-card {
-    -fx-background-color: -accent, -panel;
-    -fx-background-insets: 0, 0 0 0 10;
-}
-.card-kicker { -fx-font-size: 11.5px; -fx-text-fill: -muted; }
-.card-title {
-    -fx-font-family: "Instrument Serif";
-    -fx-font-size: 28px;
-    -fx-text-fill: -text;
-}
-.card-value { -fx-font-size: 14px; -fx-text-fill: -text; }
-.card-big {
-    -fx-font-family: "Instrument Serif";
-    -fx-font-size: 34px;
-    -fx-text-fill: -accent;
+.logo{
+    -fx-background-color: #CBEFEB;
+    /*-fx-border-width:2px 2px 2px 2px;
+    -fx-border-radius:20px;
+    -fx-background-radius:20px;
+    -fx-border-style:solid;*/
 }
 
-/* ---------- Dialogs (HelloController.themed) ---------- */
-
-.dialog-pane {
-    -fx-background-color: -ink;
-    -fx-border-color: -accent transparent transparent transparent;
-    -fx-border-width: 4 0 0 0;
-    -fx-padding: 6 6 4 6;
+.btn_hight{
+    -fx-pref-height: 49;
+    -fx-pref-width: 189;
 }
-.dialog-pane > .content.label {
-    -fx-text-fill: -text;
-    -fx-font-size: 14px;
-    -fx-padding: 14 16 6 10;
-}
-.dialog-pane > .button-bar > .container { -fx-padding: 8 14 12 14; }
-.dialog-pane .button { -fx-pref-width: 90px; }
-.dialog-pane .button:default {
-    -fx-background-color: -accent;
-    -fx-text-fill: -on-accent;
-    -fx-font-weight: bold;
-}
-.dialog-pane:information > .graphic-container,
-.dialog-pane:warning > .graphic-container,
-.dialog-pane:error > .graphic-container,
-.dialog-pane:confirmation > .graphic-container { -fx-padding: 14 0 0 16; }

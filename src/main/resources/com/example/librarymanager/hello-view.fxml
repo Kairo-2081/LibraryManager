@@ -1,56 +1,109 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<?import java.lang.String?><?import java.net.URL?><?import javafx.scene.control.Button?><?import javafx.scene.control.Label?><?import javafx.scene.control.ProgressBar?><?import javafx.scene.image.Image?><?import javafx.scene.image.ImageView?><?import javafx.scene.layout.AnchorPane?><?import javafx.scene.layout.HBox?><?import javafx.scene.layout.Pane?><?import javafx.scene.layout.VBox?><?import javafx.scene.text.Font?><HBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="556.0" prefWidth="936.0" styleClass="root,screen-dashboard" stylesheets="@style.css" fx:controller="com.example.librarymanager.HelloController">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="556.0" prefWidth="936.0" styleClass="root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.librarymanager.HelloController">
    <children>
       <VBox fx:id="root_one" prefHeight="556.0" prefWidth="230.0" styleClass="root_one">
          <children>
-            <AnchorPane fx:id="side_ankerpane" prefHeight="556.0" prefWidth="222.0" styleClass="side_ankerpane">
+            <AnchorPane fx:id="side_ankerpane" prefHeight="556.0" prefWidth="222.0" styleClass="side_ankerpane" stylesheets="@style.css">
                <children>
-                  <Pane fx:id="inner_pane" layoutX="7.0" layoutY="18.0" prefHeight="58.0" prefWidth="205.0" styleClass="inner_pane">
+                  <Pane fx:id="inner_pane" layoutX="7.0" layoutY="12.0" prefHeight="58.0" prefWidth="205.0" styleClass="inner_pane" stylesheets="@style.css">
                      <children>
-                        <Label layoutX="12.0" layoutY="0.0" text="BookVerse" styleClass="wordmark"/><Label layoutX="14.0" layoutY="42.0" text="Library manager" styleClass="wordmark-sub"/></children>
+                        <ImageView fitHeight="35.0" fitWidth="64.0" layoutX="79.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@icons/images-removebg-preview.png" />
+                           </image>
+                        </ImageView>
+                     </children>
                   </Pane>
-                  <Button fx:id="btn_dashboard" layoutX="14.0" layoutY="102.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="214.0" text="Dashboard">
+                  <Button fx:id="btn_dashboard" layoutX="15.0" layoutY="106.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="214.0" stylesheets="@style.css" text="Dashboard" textFill="#913434">
+                     <font>
+                        <Font name="Algerian" size="20.0" />
+                     </font>
                      <styleClass>
-                        <String fx:value="btn_dashboard"/>
-                        <String fx:value="btn_hight"/>
-                     <String fx:value="spine"/>
-                        <String fx:value="spine-dashboard"/>
-                        <String fx:value="active"/>
-                        </styleClass>
+                        <String fx:value="btn_dashboard" />
+                        <String fx:value="btn_hight" />
+                     </styleClass>
                   </Button>
-                  <Button fx:id="btn_inventory" layoutX="14.0" layoutY="158.0" mnemonicParsing="false" onAction="#onInventoryButtonClick" prefHeight="43.0" prefWidth="214.0" text="Inventory">
+                  <ImageView fitHeight="35.0" fitWidth="50.0" layoutX="18.0" layoutY="114.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@icons/pngtree-colorful-home-icon-vector-flat-illustration-image_482018.png" />
+                     </image>
+                  </ImageView>
+                  <Button fx:id="btn_inventory" layoutX="14.0" layoutY="164.0" mnemonicParsing="false" onAction="#onInventoryButtonClick" prefHeight="43.0" prefWidth="214.0" stylesheets="@style.css" text=" Inventory" textFill="#913434">
+                     <font>
+                        <Font name="Algerian" size="20.0" />
+                     </font>
                      <styleClass>
-                        <String fx:value="btn_inventory"/>
-                        <String fx:value="btn_hight"/>
-                     <String fx:value="spine"/>
-                        <String fx:value="spine-inventory"/>
-                        </styleClass>
+                        <String fx:value="btn_inventory" />
+                        <String fx:value="btn_hight" />
+                     </styleClass>
                   </Button>
-                  <Button fx:id="btn_members" layoutX="14.0" layoutY="214.0" mnemonicParsing="false" onAction="#onMembersButtonClick" prefHeight="43.0" prefWidth="214.0" text="Members">
+                  <Button fx:id="btn_members" layoutX="14.0" layoutY="221.0" mnemonicParsing="false" onAction="#onMembersButtonClick" prefHeight="43.0" prefWidth="214.0" stylesheets="@style.css" text="Members" textFill="#913434">
+                     <font>
+                        <Font name="Algerian" size="20.0" />
+                     </font>
                      <styleClass>
-                        <String fx:value="btn_members"/>
-                        <String fx:value="btn_hight"/>
-                     <String fx:value="spine"/>
-                        <String fx:value="spine-members"/>
-                        </styleClass>
+                        <String fx:value="btn_members" />
+                        <String fx:value="btn_hight" />
+                     </styleClass>
                   </Button>
-                  <Button fx:id="btn_issue" layoutX="14.0" layoutY="270.0" mnemonicParsing="false" onAction="#onIssueButtonClick" prefHeight="43.0" prefWidth="214.0" text="Issue">
+                  <Button fx:id="btn_issue" layoutX="14.0" layoutY="278.0" mnemonicParsing="false" onAction="#onIssueButtonClick" prefHeight="43.0" prefWidth="214.0" stylesheets="@style.css" text="ISSUE" textFill="#913434">
+                     <font>
+                        <Font name="Algerian" size="20.0" />
+                     </font>
                      <styleClass>
-                        <String fx:value="btn_issue"/>
-                        <String fx:value="btn_hight"/>
-                     <String fx:value="spine"/>
-                        <String fx:value="spine-issue"/>
-                        </styleClass>
+                        <String fx:value="btn_issue" />
+                        <String fx:value="btn_hight" />
+                     </styleClass>
                   </Button>
-                  <Button fx:id="btn_return" layoutX="14.0" layoutY="326.0" mnemonicParsing="false" onAction="#onReturnButtonClick" prefHeight="43.0" prefWidth="214.0" text="Return">
+                  <Button fx:id="btn_return" layoutX="13.0" layoutY="336.0" mnemonicParsing="false" onAction="#onReturnButtonClick" prefHeight="43.0" prefWidth="214.0" stylesheets="@style.css" text="RETURN" textFill="#913434">
+                     <font>
+                        <Font name="Algerian" size="20.0" />
+                     </font>
                      <styleClass>
-                        <String fx:value="btn_return"/>
-                        <String fx:value="btn_hight"/>
-                     <String fx:value="spine"/>
-                        <String fx:value="spine-return"/>
-                        </styleClass>
+                        <String fx:value="btn_return" />
+                        <String fx:value="btn_hight" />
+                     </styleClass>
                   </Button>
-               <Pane layoutX="6.0" layoutY="384.0" prefHeight="9.0" prefWidth="210.0" styleClass="plank"/><Label layoutX="16.0" layoutY="520.0" text="BookVerse 1.0" styleClass="small"/></children>
+                  <ImageView fitHeight="35.0" fitWidth="43.0" layoutX="19.0" layoutY="172.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@icons/Gemini_Generated_Image_lnmd7flnmd7flnmd.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" layoutX="22.0" layoutY="234.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@icons/Screenshot%202026-02-19%20075204.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" layoutX="25.0" layoutY="285.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@icons/images%20(1).png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" layoutX="24.0" layoutY="345.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@icons/Cheerful%20boy%20with%20colorful%20books.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="150.0" fitWidth="196.0" layoutX="30.0" layoutY="397.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@icons/Screenshot_2026-02-19_083955-removebg-preview.png" />
+                     </image>
+                  </ImageView>
+               </children>
             </AnchorPane>
          </children>
       </VBox>
@@ -59,139 +112,283 @@
             <Pane fx:id="head" layoutX="9.0" layoutY="6.0" prefHeight="70.0" prefWidth="685.0" styleClass="head">
                <children>
 
-                  <Button fx:id="btn_user_profile" layoutX="593.0" layoutY="18.0" mnemonicParsing="false" text="Account" styleClass="account"/>
-                  <Label layoutX="6.0" layoutY="-2.0" text="Dashboard" styleClass="page-title">
-                     </Label>
-               <Label layoutX="8.0" layoutY="46.0" text="Today at the library" styleClass="page-sub"/>
+                  <Button fx:id="btn_user_profile" layoutX="618.0" layoutY="7.0" mnemonicParsing="false" prefHeight="58.0" prefWidth="53.0" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+                  <Label layoutX="14.0" layoutY="11.0" prefHeight="49.0" prefWidth="258.0" text="Bookverse" textFill="#00524d">
+                     <font>
+                        <Font name="Algerian" size="43.0" />
+                     </font>
+                  </Label>
+                  <ImageView fitHeight="49.0" fitWidth="120.0" layoutX="620.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@icons/3135715-removebg-preview.png" />
+                     </image>
+                  </ImageView>
                </children>
             </Pane>
-            <Label layoutX="17.0" layoutY="90.0" text="Welcome back." styleClass="h1">
-               </Label>
-            <Label layoutX="19.0" layoutY="135.0" text="Here is what is moving on the shelves today." styleClass="body">
-               </Label>
-            <Pane fx:id="pane_one" layoutX="23.0" layoutY="215.0" prefHeight="140.0" prefWidth="119.0" styleClass="pane_one,stat-issues">
+            <Label layoutX="17.0" layoutY="90.0" text="Hello Readers,Welcome home!!" textFill="#cbefeb">
+               <font>
+                  <Font name="Century Gothic Bold" size="34.0" />
+               </font>
+            </Label>
+            <Label layoutX="19.0" layoutY="135.0" text="Your gateway to endless exploration!" textFill="#cbefeb">
+               <font>
+                  <Font name="Century Gothic" size="15.0" />
+               </font>
+            </Label>
+            <ImageView fitHeight="28.0" fitWidth="43.0" layoutX="297.0" layoutY="134.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@icons/images-removebg-preview.png" />
+               </image>
+            </ImageView>
+            <Pane fx:id="pane_one" layoutX="23.0" layoutY="215.0" prefHeight="140.0" prefWidth="119.0" styleClass="pane_one" stylesheets="@style.css">
                <children>
-                  <Label layoutX="16.0" layoutY="60.0" text="Issues" styleClass="stat-label">
-                     </Label>
-                  <Label fx:id="total_issues" layoutX="15.0" layoutY="8.0" text="0" styleClass="stat-num">
-                     </Label>
-                  <Label layoutX="15.0" layoutY="97.0" text="Yours:" styleClass="small">
-                     </Label>
-                  <Label fx:id="my_issues" layoutX="66.0" layoutY="97.0" text="0" styleClass="small">
-                     </Label>
-                  <ProgressBar fx:id="issue_progress" layoutX="12.0" layoutY="117.0" prefHeight="14.0" prefWidth="90.0" progress="0.25"/>
+                  <Label layoutX="15.0" layoutY="46.0" text="Issues" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="total_issues" layoutX="14.0" layoutY="14.0" text="0" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic Bold" size="25.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="15.0" layoutY="97.0" text="My issues:" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="11.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="my_issues" layoutX="66.0" layoutY="97.0" text="0" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="11.0" />
+                     </font>
+                  </Label>
+                  <ProgressBar fx:id="issue_progress" layoutX="12.0" layoutY="117.0" prefHeight="14.0" prefWidth="90.0" progress="0.25" />
                </children>
             </Pane>
-            <Label layoutX="24.0" layoutY="184.0" text="Today" styleClass="h3">
-               </Label>
-            <Label layoutX="23.0" layoutY="369.0" text="Worth a read" styleClass="h3">
-               </Label>
-            <Pane fx:id="pane_one1" layoutX="151.0" layoutY="215.0" prefHeight="140.0" prefWidth="119.0" styleClass="pane_one,stat-returns">
+            <Label layoutX="24.0" layoutY="184.0" text="Today" textFill="#cbefeb">
+               <font>
+                  <Font name="Century Gothic Bold" size="15.0" />
+               </font>
+            </Label>
+            <Label layoutX="23.0" layoutY="369.0" text="Suggestions:" textFill="#cbefeb">
+               <font>
+                  <Font name="Century Gothic Bold" size="15.0" />
+               </font>
+            </Label>
+            <Pane fx:id="pane_one1" layoutX="151.0" layoutY="215.0" prefHeight="140.0" prefWidth="119.0" styleClass="pane_one">
                <children>
-                  <Label layoutX="16.0" layoutY="60.0" text="Returns" styleClass="stat-label">
-                     </Label>
-                  <Label fx:id="total_returns" layoutX="15.0" layoutY="8.0" text="0" styleClass="stat-num">
-                     </Label>
-                  <Label layoutX="15.0" layoutY="97.0" text="Yours:" styleClass="small">
-                     </Label>
-                  <Label fx:id="my_returns" layoutX="72.0" layoutY="97.0" text="0" styleClass="small">
-                     </Label>
-                  <ProgressBar fx:id="return_progress" layoutX="12.0" layoutY="117.0" prefHeight="14.0" prefWidth="90.0" progress="0.49"/>
+                  <Label layoutX="15.0" layoutY="46.0" text="Returns" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="total_returns" layoutX="14.0" layoutY="14.0" text="0" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic Bold" size="25.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="15.0" layoutY="97.0" text="My returns:" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="11.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="my_returns" layoutX="72.0" layoutY="97.0" text="0" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="11.0" />
+                     </font>
+                  </Label>
+                  <ProgressBar fx:id="return_progress" layoutX="12.0" layoutY="117.0" prefHeight="14.0" prefWidth="90.0" progress="0.49" />
                </children>
+               <stylesheets>
+                  <URL value="@style.css" />
+                  <URL value="@style.css" />
+               </stylesheets>
             </Pane>
-            <Pane fx:id="pane_two" layoutX="403.0" layoutY="215.0" prefHeight="140.0" prefWidth="119.0" styleClass="pane_one,stat-gifts">
+            <Pane fx:id="pane_two" layoutX="403.0" layoutY="215.0" prefHeight="140.0" prefWidth="119.0" styleClass="pane_one" stylesheets="@style.css">
                <children>
-                  <Label layoutX="16.0" layoutY="60.0" text="Donations" styleClass="stat-label">
-                     </Label>
-                  <Label fx:id="total_donations" layoutX="15.0" layoutY="8.0" text="0" styleClass="stat-num">
-                     </Label>
+                  <Label layoutX="15.0" layoutY="46.0" text="Donations" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="total_donations" layoutX="14.0" layoutY="14.0" text="0" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic Bold" size="25.0" />
+                     </font>
+                  </Label>
+                  <ImageView fitHeight="70.0" fitWidth="73.0" layoutX="25.0" layoutY="70.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@icons/istockphoto-1178491739-612x612-removebg-preview.png" />
+                     </image>
+                  </ImageView>
                </children>
             </Pane>
-            <Pane fx:id="pane_three" layoutX="529.0" layoutY="215.0" prefHeight="140.0" prefWidth="165.0" styleClass="pane_one,stat-dues">
+            <Pane fx:id="pane_three" layoutX="529.0" layoutY="215.0" prefHeight="140.0" prefWidth="165.0" styleClass="pane_one" stylesheets="@style.css">
                <children>
-                  <Label layoutX="16.0" layoutY="60.0" text="Total Due" styleClass="stat-label">
-                     </Label>
-                  <Label fx:id="total_dues" layoutX="15.0" layoutY="8.0" text="0" styleClass="stat-num">
-                     </Label>
-                  <Label layoutX="15.0" layoutY="97.0" text="You paid:" styleClass="small">
-                     </Label>
-                  <Label fx:id="my_dues" layoutX="72.0" layoutY="97.0" text="0" styleClass="small">
-                     </Label>
-                  <ProgressBar fx:id="due_progress" layoutX="12.0" layoutY="117.0" prefHeight="14.0" prefWidth="90.0" progress="0.94"/>
+                  <Label layoutX="15.0" layoutY="46.0" text="Total Due" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="total_dues" layoutX="14.0" layoutY="14.0" text="0" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic Bold" size="25.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="15.0" layoutY="97.0" text="My paid:" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="11.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="my_dues" layoutX="72.0" layoutY="97.0" text="0" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="11.0" />
+                     </font>
+                  </Label>
+                  <ProgressBar fx:id="due_progress" layoutX="12.0" layoutY="117.0" prefHeight="14.0" prefWidth="90.0" progress="0.94" />
+                  <ImageView fitHeight="92.0" fitWidth="80.0" layoutX="83.0" layoutY="8.0" opacity="0.69" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@icons/profit-icon-isolated-blue-260nw-2478639141-removebg-preview.png" />
+                     </image>
+                  </ImageView>
                </children>
             </Pane>
-            <Pane fx:id="pane_one11" layoutX="277.0" layoutY="215.0" prefHeight="140.0" prefWidth="119.0" styleClass="pane_one,stat-fines">
+            <Pane fx:id="pane_one11" layoutX="277.0" layoutY="215.0" prefHeight="140.0" prefWidth="119.0" styleClass="pane_one">
                <children>
-                  <Label layoutX="16.0" layoutY="60.0" text="Fines" styleClass="stat-label">
-                     </Label>
-                  <Label fx:id="total_fines" layoutX="15.0" layoutY="8.0" text="0" styleClass="stat-num">
-                     </Label>
-                  <Label layoutX="15.0" layoutY="97.0" text="Yours:" styleClass="small">
-                     </Label>
-                  <Label fx:id="my_fines" layoutX="67.0" layoutY="97.0" text="0" styleClass="small">
-                     </Label>
-                  <ProgressBar fx:id="fine_progress" layoutX="12.0" layoutY="117.0" prefHeight="14.0" prefWidth="90.0" progress="0.16"/>
+                  <Label layoutX="15.0" layoutY="46.0" text="Fines" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="total_fines" layoutX="14.0" layoutY="14.0" text="0" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic Bold" size="25.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="15.0" layoutY="97.0" text="My fines:" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="11.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="my_fines" layoutX="67.0" layoutY="97.0" text="0" textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic" size="11.0" />
+                     </font>
+                  </Label>
+                  <ProgressBar fx:id="fine_progress" layoutX="12.0" layoutY="117.0" prefHeight="14.0" prefWidth="90.0" progress="0.16" />
                </children>
+               <stylesheets>
+                  <URL value="@style.css" />
+                  <URL value="@style.css" />
+               </stylesheets>
             </Pane>
-            <Pane fx:id="pane_one2" layoutX="22.0" layoutY="391.0" onMouseClicked="#handleone" prefHeight="49.0" prefWidth="214.0" styleClass="pane_one,suggestion">
+            <Pane fx:id="pane_23" layoutX="518.0" layoutY="148.0" prefHeight="43.0" prefWidth="156.0" styleClass="pane_23" />
+            <Pane fx:id="pane_one2" layoutX="22.0" layoutY="391.0" onMouseClicked="#handleone" prefHeight="49.0" prefWidth="214.0" styleClass="pane_one" stylesheets="@style.css">
                <children>
                   <ImageView fitHeight="35.0" fitWidth="35.0" layoutX="15.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@icons/It_Ends_with_Us_(Colleen_Hoover).png"/>
+                        <Image url="@icons/It_Ends_with_Us_(Colleen_Hoover).png" />
                      </image>
                   </ImageView>
-                  <Label layoutX="50.0" layoutY="5.0" text="It Ends With Us" styleClass="h3">
-                     </Label>
-                  <Label layoutX="51.0" layoutY="23.0" text="Collen Hoover" styleClass="body">
-                     </Label>
+                  <Label layoutX="50.0" layoutY="5.0" text="It Ends With Us">
+                     <font>
+                        <Font name="Century Gothic Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="51.0" layoutY="23.0" text="Collen Hoover" textFill="#fffdfd">
+                     <font>
+                        <Font name="Century Gothic" size="15.0" />
+                     </font>
+                  </Label>
                </children>
             </Pane>
-            <Pane fx:id="pane_one21" layoutX="22.0" layoutY="449.0" onMouseClicked="#handletwo" prefHeight="43.0" prefWidth="214.0" styleClass="pane_one,suggestion">
+            <Pane fx:id="pane_one21" layoutX="22.0" layoutY="449.0" onMouseClicked="#handletwo" prefHeight="43.0" prefWidth="214.0" styleClass="pane_one" stylesheets="@style.css">
                <children>
                   <ImageView fitHeight="35.0" fitWidth="25.0" layoutX="15.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@icons/Screenshot%202026-02-20%20042943.png"/>
+                        <Image url="@icons/Screenshot%202026-02-20%20042943.png" />
                      </image>
                   </ImageView>
-                  <Label layoutX="52.0" layoutY="3.0" text="To Kill A Mockingbird" styleClass="h3">
-                     </Label>
-                  <Label layoutX="52.0" layoutY="21.0" text="Harper Lee" styleClass="body">
-                     </Label>
+                  <Label layoutX="52.0" layoutY="3.0" text="To Kill A Mockingbird">
+                     <font>
+                        <Font name="Century Gothic Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="52.0" layoutY="21.0" text="Harper Lee" textFill="#fffdfd">
+                     <font>
+                        <Font name="Century Gothic" size="15.0" />
+                     </font>
+                  </Label>
                </children>
             </Pane>
-            <Pane fx:id="pane_one211" layoutX="22.0" layoutY="499.0" onMouseClicked="#handlethree" prefHeight="49.0" prefWidth="214.0" styleClass="pane_one,suggestion">
+            <Pane fx:id="pane_one211" layoutX="22.0" layoutY="499.0" onMouseClicked="#handlethree" prefHeight="49.0" prefWidth="214.0" styleClass="pane_one" stylesheets="@style.css">
                <children>
                   <ImageView fitHeight="35.0" fitWidth="35.0" layoutX="17.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@icons/Screenshot%202026-02-20%20043209.png"/>
+                        <Image url="@icons/Screenshot%202026-02-20%20043209.png" />
                      </image>
                   </ImageView>
-                  <Label layoutX="51.0" layoutY="4.0" text="The Alchemist" styleClass="h3">
-                     </Label>
-                  <Label layoutX="51.0" layoutY="22.0" text="Paulo Coelho" styleClass="body">
-                     </Label>
+                  <Label layoutX="51.0" layoutY="4.0" text="The Alchemist">
+                     <font>
+                        <Font name="Century Gothic Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="51.0" layoutY="22.0" text="Paulo Coelho" textFill="#fffdfd">
+                     <font>
+                        <Font name="Century Gothic" size="15.0" />
+                     </font>
+                  </Label>
                </children>
             </Pane>
-            <Label layoutX="268.0" layoutY="376.0" text="House rules" styleClass="h2">
-               </Label>
+            <Label layoutX="268.0" layoutY="376.0" text="Terms and Conditions:" textFill="#cbefeb">
+               <font>
+                  <Font name="Century Gothic Bold" size="23.0" />
+               </font>
+            </Label>
             <Pane layoutX="265.0" layoutY="397.0" prefHeight="140.0" prefWidth="433.0">
                <children>
-                  <Label layoutX="7.0" layoutY="14.0" text="1. Books with unpaid fines cannot be borrowed." styleClass="rules-item">
-                     </Label>
-                  <Label layoutX="14.0" layoutY="42.0" text=" " styleClass="rules-item">
-                     </Label>
-                  <Label layoutX="7.0" layoutY="42.0" text="2. For delay in returning books," styleClass="rules-item">
-                     </Label>
-                  <Label layoutX="7.0" layoutY="61.0" text="readers will be fined." styleClass="rules-item">
-                     </Label>
-                  <Label layoutX="7.0" layoutY="87.0" text="3. You can issue 3 books at a time." styleClass="rules-item">
-                     </Label>
-                  <Label layoutX="7.0" layoutY="117.0" text="4. You can also donate books." styleClass="rules-item">
-                     </Label>
+                  <Label layoutX="7.0" layoutY="14.0" text="1. Books with unpaid fines cannot be borrowed." textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic Italic" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="14.0" layoutY="42.0" text=" ">
+                     <font>
+                        <Font name="Century Gothic Italic" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="7.0" layoutY="42.0" text="2. For delay in returning books," textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic Italic" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="7.0" layoutY="61.0" text="readers will be fined." textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic Italic" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="7.0" layoutY="87.0" text="3. You can issue 3 books at a time." textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic Italic" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="7.0" layoutY="117.0" text="4. You can also donate books." textFill="#cbefeb">
+                     <font>
+                        <Font name="Century Gothic Italic" size="15.0" />
+                     </font>
+                  </Label>
+                  <ImageView fitHeight="99.0" fitWidth="160.0" layoutX="275.0" layoutY="42.0" opacity="0.69" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@icons/book-and-reading-statistics-min-removebg-preview.png" />
+                     </image>
+                  </ImageView>
                </children>
             </Pane>
-            <Button fx:id="btn_chat" layoutX="518.0" layoutY="150.0" mnemonicParsing="false" onAction="#onChatButtonClick" prefHeight="28.0" prefWidth="160.0" styleClass="secondary" text="Open reader chat">
-               </Button>
+            <Button fx:id="btn_chat" layoutX="518.0" layoutY="150.0" mnemonicParsing="false" onAction="#onChatButtonClick" prefHeight="28.0" prefWidth="160.0" styleClass="btn_chat" stylesheets="@style.css" text="CHAT" textFill="#913434">
+               <font>
+                  <Font name="Algerian" size="20.0" />
+               </font>
+            </Button>
          </children>
       </Pane>
    </children>

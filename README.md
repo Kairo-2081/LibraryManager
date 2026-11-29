@@ -4,7 +4,7 @@
 
 # BookVerse
 
-**A small library, kept well.**
+**Library management, reimagined.**
 
 A JavaFX desktop app that runs a small library end to end: catalogue, members,
 issuing, returns, fines and a community chat. Everything is saved to plain-text
@@ -17,7 +17,7 @@ files, so there is nothing to install but Java.
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 <a href="https://desktop-k2o54k0.tail3a969c.ts.net/run?repo=Kairo-2081/LibraryManager"><img src="https://img.shields.io/badge/%E2%96%B6%20Run%20it%20live-in%20your%20browser-ef476f?style=for-the-badge" alt="Run it live in your browser" /></a><br>
-<sub>Opens the real app in your browser through <a href="https://github.com/Kairo-2081/LiveNiro">LiveNiro</a>: click <b>Try the demo library</b> to look around a full library, no account needed.<br>It runs on the author's own PC, so it is online only when that PC is.</sub>
+<sub>Opens the real app in your browser through <a href="https://github.com/Kairo-2081/LiveNiro">LiveNiro</a>: click <b>Join Demo</b> to look around a full library, no account needed.<br>It runs on the author's own PC, so it is online only when that PC is.</sub>
 
 [Screens](#screens) ·
 [Flows](#flows) ·
@@ -106,47 +106,48 @@ about 1,400 lines of Java plus FXML views and one stylesheet.
 | **Borrowing rules** | At most 3 books out per member, and no new issue while the total due is above 1000 TK |
 | **Fines** | 60 TK per overdue day; the fine freezes on return and can be paid in part or in full, never over |
 | **Chat** | A socket chat server on port 12345 with one handler thread per client |
-| **Try it** | **Try the demo library** on the welcome screen opens a full demo library (36 books, 12 members, loans, overdue books and fines) without an account |
+| **Try it** | **Join Demo** on the welcome screen opens a full demo library (36 books, 12 members, loans, overdue books and fines) without an account |
 | **Screens** | Welcome, dashboard, inventory, issue, return, members, chat and pop-ups for login, sign-up and cards |
 | **Licence** | MIT |
 
 ## Screens
 
-Captured from the running app with the demo library (**Try the demo library** on the
-welcome screen). The sidebar is a pile of book spines: each section has its own colour,
-the one you are on is pulled out of the pile, and that colour follows you into the page.
-Titles are set in Instrument Serif and everything else in IBM Plex Sans; both fonts ship
-inside the app.
+These are **layout previews rendered from the app's own FXML views and `style.css`**
+with invented sample data, not JavaFX screenshots. A small script,
+[`docs/tools/render_previews.py`](./docs/tools/render_previews.py), positions each FXML
+node in HTML and maps the `-fx-*` styles to CSS, so you can regenerate them.
+Fonts and small details differ from the real window, and the books, members and
+numbers shown are made up.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="./.github/assets/readme/bookverse-dashboard.jpg" alt="Dashboard with issue, return, fine, donation and due counters, book suggestions and the house rules" width="100%" />
-<p><b>Dashboard.</b> Counters for issues, returns, fines, donations and dues with progress bars, three suggestions and the house rules.</p>
+<img src="./.github/assets/readme/bookverse-dashboard.jpg" alt="Dashboard with issue, return, fine, donation and due counters, book suggestions and the terms" width="100%" />
+<p><b>Dashboard.</b> Counters for issues, returns, fines, donations and dues with progress bars, three suggestions and the library terms.</p>
 </td>
 <td width="50%" valign="top">
-<img src="./.github/assets/readme/bookverse-inventory.jpg" alt="Inventory table of books with coloured status tags and an add-book row underneath" width="100%" />
-<p><b>Inventory.</b> The whole catalogue in one table, each status shown as a tag, with a row underneath to add a book.</p>
+<img src="./.github/assets/readme/bookverse-inventory.jpg" alt="Inventory table of books with an add-book row underneath" width="100%" />
+<p><b>Inventory.</b> The whole catalogue in one table, with a row underneath to add a book.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="./.github/assets/readme/bookverse-issue.jpg" alt="Issue screen with sort chips, search boxes, the book list and a lend form" width="100%" />
-<p><b>Issue.</b> Sort by author, title or availability, search, then lend a book until a due date.</p>
+<img src="./.github/assets/readme/bookverse-issue.jpg" alt="Issue screen with filters, search boxes, the book list and an issue form" width="100%" />
+<p><b>Issue.</b> Filter by author, title or availability, search, then issue a book against a due date.</p>
 </td>
 <td width="50%" valign="top">
-<img src="./.github/assets/readme/bookverse-return.jpg" alt="Return screen with the books on loan, days left or overdue, and a fines table with a pay button" width="100%" />
+<img src="./.github/assets/readme/bookverse-return.jpg" alt="Return screen with the issued books table and a due fines table with a pay button" width="100%" />
 <p><b>Return and pay.</b> Return an issued book, and settle any fine from the table underneath.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="./.github/assets/readme/bookverse-members.jpg" alt="Members table with a membership form and a Show my card button" width="100%" />
+<img src="./.github/assets/readme/bookverse-members.jpg" alt="Members table with a membership form and a See My Card button" width="100%" />
 <p><b>Members.</b> The member list, a form to become a member and a button to view your card.</p>
 </td>
 <td width="50%" valign="top">
-<img src="./.github/assets/readme/bookverse-welcome.jpg" alt="Welcome screen with a drawn bookshelf, log in, create account and try the demo library" width="100%" />
-<p><b>Welcome.</b> Log in, create an account, or open the demo library without one.</p>
+<img src="./.github/assets/readme/bookverse-welcome.jpg" alt="Welcome screen with log in and sign up buttons" width="100%" />
+<p><b>Welcome.</b> The first screen: log in or sign up from here.</p>
 </td>
 </tr>
 </table>
@@ -207,7 +208,7 @@ down from the Return screen.
 
 ## Using the app
 
-**Just want to look around?** Click **Try the demo library** on the welcome screen. You are
+**Just want to look around?** Click **Join Demo** on the welcome screen. You are
 signed in as *Demo Reader* in a library that is already busy, with books out
 with other members, some of them late, and fines waiting to be paid. You hold
 two books:
@@ -219,7 +220,7 @@ two books:
 | 1984 | `B103` | Already returned late: pay its 120 TK fine on the Return screen |
 
 Free books to issue start at `B115` (The Hobbit). The demo has its own data files
-in `bookverse-demo/`, created fresh every time you open the demo library, so you can't
+in `bookverse-demo/`, created fresh every time you click Join Demo, so you can't
 break anything and your real data is never touched.
 
 To use it for real:
@@ -250,7 +251,7 @@ Example book lines:
 102,Emma,Jane Austen,Issued,3,2026-04-08,2026-04-14,0.0,jane@example.com
 ```
 
-The data files in the repository hold a few sample records. **The demo library** never
+The data files in the repository hold a few sample records. **Join Demo** never
 reads or writes them: it creates its own copies in `bookverse-demo/` (ignored by
 Git), resets them on every click, and the app uses them until it closes. Passwords in `user_data.txt` are plain text.
 
@@ -319,15 +320,15 @@ flowchart LR
 │   ├── Launcher.java            Plain `main` that launches HelloApplication
 │   ├── HelloController.java     Screens, login, issue/return, fines, file handling
 │   ├── Book.java, Member.java   Data models
-│   ├── Fonts.java, StatusCell.java   Bundled fonts and the status tags in tables
 │   ├── ChatServer.java          Standalone chat server (port 12345)
 │   └── ChatController.java, ChatService.java, ClientHandler.java   Chat client and server plumbing
-├── src/main/resources/com/example/librarymanager/   FXML views, style.css, icons and fonts/
+├── src/main/resources/com/example/librarymanager/   FXML views, stylesheet and icons
 ├── library_data.txt             Book catalogue
 ├── members.txt                  Member profiles
 ├── user_data.txt                Login accounts
 ├── build.gradle.kts             Gradle build (Kotlin DSL)
-└── gradlew, gradlew.bat         Gradle wrapper
+├── gradlew, gradlew.bat         Gradle wrapper
+└── docs/tools/render_previews.py  Regenerates the layout previews from the FXML
 ```
 
 ## Getting started
@@ -384,6 +385,7 @@ It prints `Chat Server started on port 12345`. Then launch the app as above. To 
 - The chat server must be started by hand, and the chat client always connects to `localhost`.
 - The project has no automated tests.
 - Data files are plain text without locking, so run only one copy of the app against a folder.
+- The screen previews in this README are renders of the FXML layouts with sample data, not captures of a running window.
 
 ## Contributing
 
