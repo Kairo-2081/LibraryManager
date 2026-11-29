@@ -11,5 +11,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb >/dev/null
           curl -sL -o fx.zip https://download2.gluonhq.com/openjfx/21.0.6/openjfx-21.0.6_linux-x64_bin-sdk.zip && unzip -q fx.zip
           FX=$PWD/javafx-sdk-21.0.6/lib
+          for q in "it+ends+with+us+colleen+hoover" "to+kill+a+mockingbird+harper+lee" "the+alchemist+paulo+coelho"; do
+            curl -s "https://openlibrary.org/search.json?q=$q&limit=1&fields=key,title,author_name,ebook_access" | python3 -c 'import json,sys; d=json.load(sys.stdin)["docs"][0]; print("OL", d["key"], "|", d["title"], "|", d.get("author_name"), "|", d.get("ebook_access"))' | tee -a keys.txt
+          done
+          export OL_URLS="$(awk '{print "https://openlibrary.org"$2}' keys.txt | paste -sd,)"
           javac --module-path $FX --add-modules javafx.controls,javafx.web -d out check/WebCheck.java
           xvfb-run -a -s "-screen 0 1280x800x24" timeout 150 java --module-path $FX --add-modules javafx.controls,javafx.web -cp out WebCheck 2>&1 | grep -v "^\s*at " | tail -20
