@@ -103,6 +103,7 @@ about 1,400 lines of Java plus FXML views and one stylesheet.
 | **Borrowing rules** | At most 3 books out per member, and no new issue while the total due is above 1000 TK |
 | **Fines** | 60 TK per overdue day; the fine freezes on return and can be paid in part or in full, never over |
 | **Chat** | A socket chat server on port 12345 with one handler thread per client |
+| **Try it** | **Join Demo** on the welcome screen opens a full demo library (36 books, 12 members, loans, overdue books and fines) without an account |
 | **Screens** | Welcome, dashboard, inventory, issue, return, members, chat and pop-ups for login, sign-up and cards |
 | **Licence** | MIT |
 
@@ -204,6 +205,23 @@ down from the Return screen.
 
 ## Using the app
 
+**Just want to look around?** Click **Join Demo** on the welcome screen. You are
+signed in as *Demo Reader* in a library that is already busy, with books out
+with other members, some of them late, and fines waiting to be paid. You hold
+two books:
+
+| Book | ID | Try |
+| --- | --- | --- |
+| Atomic Habits | `B101` | Due in 10 days: return it with no fine |
+| Sapiens | `B102` | Overdue: return it and watch the fine freeze at 60 TK a day |
+| 1984 | `B103` | Already returned late: pay its 120 TK fine on the Return screen |
+
+Free books to issue start at `B115` (The Hobbit). The demo has its own data files
+in `bookverse-demo/`, created fresh every time you click Join Demo, so you can't
+break anything and your real data is never touched.
+
+To use it for real:
+
 1. Start the app (see [Getting started](#getting-started)) and sign up with an email and password, then log in.
 2. Use **Become a member** to create your member profile.
 3. In **Inventory**, add books or sort the catalogue.
@@ -230,7 +248,9 @@ Example book lines:
 102,Emma,Jane Austen,Issued,3,2026-04-08,2026-04-14,0.0,jane@example.com
 ```
 
-The data files in the repository hold demo records. Passwords in `user_data.txt` are plain text.
+The data files in the repository hold a few sample records. **Join Demo** never
+reads or writes them: it creates its own copies in `bookverse-demo/` (ignored by
+Git), resets them on every click, and the app uses them until it closes. Passwords in `user_data.txt` are plain text.
 
 ### How the three files relate
 
