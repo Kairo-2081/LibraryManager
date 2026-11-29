@@ -135,7 +135,7 @@
                               <Font name="Calisto MT Bold" size="16.0" />
                            </font>
                         </Label>
-                        <Button GridPane.columnIndex="1" GridPane.rowIndex="0" mnemonicParsing="false" onAction="#onLoginClick" prefHeight="26.0" prefWidth="112.0" styleClass="add" text="Log In">
+                        <Button GridPane.columnIndex="1" GridPane.rowIndex="0" mnemonicParsing="false" onAction="#onLoginClick" prefHeight="26.0" prefWidth="200.0" styleClass="add" text="Log In">
                            <font>
                               <Font name="Algerian" size="12.0" />
                            </font>
@@ -161,7 +161,7 @@
                               <Font name="Calisto MT Bold" size="16.0" />
                            </font>
                         </Label>
-                        <Button GridPane.columnIndex="1" GridPane.rowIndex="1" mnemonicParsing="false" onAction="#onSignUpClick" prefHeight="26.0" prefWidth="112.0" styleClass="add" text="Sign up" textFill="WHITE">
+                        <Button GridPane.columnIndex="1" GridPane.rowIndex="1" mnemonicParsing="false" onAction="#onSignUpClick" prefHeight="26.0" prefWidth="200.0" styleClass="add" text="Sign up" textFill="WHITE">
                            <font>
                               <Font name="Algerian" size="12.0" />
                            </font>
@@ -172,7 +172,7 @@
                            </font>
                         </Label>
                         <!-- Opens a full demo library (its own files, reset every time) without an account. -->
-                        <Button fx:id="btn_join_demo" GridPane.columnIndex="1" GridPane.rowIndex="2" mnemonicParsing="false" onAction="#onJoinDemoClick" prefHeight="26.0" prefWidth="112.0" styleClass="add" text="Join Demo" textFill="WHITE">
+                        <Button fx:id="btn_join_demo" GridPane.columnIndex="1" GridPane.rowIndex="2" mnemonicParsing="false" onAction="#onJoinDemoClick" prefHeight="26.0" prefWidth="200.0" styleClass="add" text="Try the demo library" textFill="WHITE">
                            <font>
                               <Font name="Algerian" size="12.0" />
                            </font>

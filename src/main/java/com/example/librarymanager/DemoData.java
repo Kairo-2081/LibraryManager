@@ -8,10 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * "Join Demo": a full library to explore without signing up.
+ * "Try the demo library": a full library to explore without signing up.
  *
  * The demo never touches the real data files. It writes its own copies into bookverse-demo/,
- * fresh on every Join Demo (so every visitor starts from the same state), and the app reads
+ * fresh every time it is opened (so every visitor starts from the same state), and the app reads
  * and writes there until it closes. Dates are relative to today, so due and overdue books
  * always look right.
  */
