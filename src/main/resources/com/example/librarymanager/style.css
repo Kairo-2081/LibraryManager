@@ -337,3 +337,59 @@
     -fx-pref-height: 49;
     -fx-pref-width: 189;
 }
+
+/* ---------- Message boxes (HelloController.showMessage) ---------- */
+
+.message {
+    -fx-background-color: #F4FBFA;
+    -fx-padding: 0;
+}
+.message-header {
+    -fx-background-color: linear-gradient(to right, #48A89A, #00524D);
+    -fx-padding: 16 22 16 18;
+}
+.message-title {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+.message-badge {
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-alignment: center;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+.message-badge-success { -fx-text-fill: #23875A; }
+.message-badge-info    { -fx-text-fill: #00524D; }
+.message-badge-warning { -fx-text-fill: #C76B12; }
+.message-badge-error   { -fx-text-fill: #C9362E; }
+
+.message > .content.label {
+    -fx-text-fill: #12383A;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+    -fx-padding: 18 22 6 22;
+}
+.message > .button-bar > .container {
+    -fx-padding: 10 18 16 18;
+}
+.message .button {
+    -fx-background-color: #48A89A;
+    -fx-background-radius: 18;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 7 26;
+    -fx-cursor: hand;
+}
+.message .button:hover   { -fx-background-color: #2ec7cc; }
+.message .button:pressed { -fx-background-color: #00524D; }
+.message .button:focused {
+    -fx-border-color: #00524D;
+    -fx-border-width: 2;
+    -fx-border-radius: 18;
+}

@@ -113,7 +113,7 @@ public class HelloController {
     private final ObservableList<Book> bookList = FXCollections.observableArrayList();
     private final ObservableList<Member> memberList = FXCollections.observableArrayList();
 
-    // The demo (Join Demo) has its own copies of these files; see DemoData.
+    // The demo library ("Try the demo library") has its own copies of these files; see DemoData.
     private final String BOOK_FILE = DemoData.file("library_data.txt");
     private final String MEMBER_FILE = DemoData.file("members.txt");
     private final String USER_DATA_FILE = DemoData.file("user_data.txt");
@@ -349,7 +349,7 @@ public class HelloController {
         try {
             DemoData.start();
         } catch (IOException e) {
-            showAlert(Alert.AlertType.ERROR, "Demo", "The demo library could not be created: " + e.getMessage());
+            showAlert(Alert.AlertType.ERROR, "Couldn't open the demo", "The demo library could not be set up: " + e.getMessage());
             return;
         }
         loggedInMemberName = DemoData.DEMO_EMAIL;
@@ -371,12 +371,12 @@ public class HelloController {
 
 
         if (isUserRegistered(email)) {
-            showAlert(Alert.AlertType.ERROR, "Registration Error", "This Gmail is already registered!");
+            showAlert(Alert.AlertType.ERROR, "Email already registered", "An account with this email already exists. Log in instead.");
             return;
         }
 
         saveToFile(USER_DATA_FILE, email + "," + pass);
-        showAlert(Alert.AlertType.INFORMATION, "Success", "Account created successfully!");
+        showSuccess("Account created", "Welcome to BookVerse. You can log in now.");
         closePopup(event);
     }
 
@@ -407,7 +407,7 @@ public class HelloController {
             closePopup(event);
             updateMainScene("hello-view.fxml");
         } else {
-            showAlert(Alert.AlertType.ERROR, "Login Failed", "Incorrect Gmail or Password.");
+            showAlert(Alert.AlertType.ERROR, "Couldn't log in", "The email or password is incorrect. Check them and try again.");
         }
     }
 
@@ -417,7 +417,7 @@ public class HelloController {
         String currentEmail = mail.getText();
 
         if (nam.getText().isEmpty() || currentEmail.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Form Incomplete", "Please enter your name.");
+            showAlert(Alert.AlertType.WARNING, "Name missing", "Enter your name to become a member.");
             return;
         }
 
@@ -427,11 +427,7 @@ public class HelloController {
                 .anyMatch(m -> m.getMail().equalsIgnoreCase(currentEmail));
 
         if (alreadyExists) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Duplicate Membership");
-            alert.setHeaderText(null);
-            alert.setContentText("You are already registered as a member!");
-            alert.showAndWait();
+            showAlert(Alert.AlertType.WARNING, "Already a member", "You already have a membership. Use See My Card to view it.");
             return;
         }
 
@@ -440,7 +436,7 @@ public class HelloController {
         memberList.add(newMember);
         saveToFile(MEMBER_FILE, newMember.toString());
 
-        showAlert(Alert.AlertType.INFORMATION, "Welcome", "Membership profile created!");
+        showSuccess("You're a member", "Your membership is ready. You can borrow books now.");
         nam.clear();
         proff.clear();
         conta.clear();
@@ -600,7 +596,7 @@ public class HelloController {
         }
 
         if (id.getText().isEmpty() || name.getText().isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Error", "ID and Name cannot be empty!");
+            showAlert(Alert.AlertType.WARNING, "Missing details", "Enter a book ID and a title to add a book.");
             return;
         }
 
@@ -630,7 +626,7 @@ public class HelloController {
 
         inventoryTable.refresh();
 
-        showAlert(Alert.AlertType.INFORMATION, "Success", "Book added successfully!");
+        showSuccess("Book added", "It's on the shelf and ready to be issued.");
     }
 
     @FXML
@@ -641,7 +637,7 @@ public class HelloController {
                 .findFirst().orElse(null);
 
         if (me == null) {
-            showAlert(Alert.AlertType.INFORMATION, "No Card Found", "Please register as a member first!");
+            showAlert(Alert.AlertType.INFORMATION, "No library card yet", "Become a member first, and your card will be here.");
             return;
         }
 
@@ -660,10 +656,46 @@ public class HelloController {
     }
 
     private void showAlert(Alert.AlertType type, String title, String content) {
+        showMessage(type, type == Alert.AlertType.ERROR ? "error"
+                : type == Alert.AlertType.WARNING ? "warning" : "info", title, content);
+    }
+
+    /** A message that something worked: same box, with a tick. */
+    private void showSuccess(String title, String content) {
+        showMessage(Alert.AlertType.INFORMATION, "success", title, content);
+    }
+
+    /**
+     * The app's message box: a teal header with a round badge (tick, i, ! or x) and the
+     * title, the message underneath, and one OK button. Styled in style.css (.message-*).
+     */
+    private void showMessage(Alert.AlertType type, String kind, String title, String content) {
         Alert alert = new Alert(type);
-        alert.setTitle(title);
+        alert.setTitle(title);   // the window title too
         alert.setHeaderText(null);
+        alert.setGraphic(null);
         alert.setContentText(content);
+
+        Label badge = new Label(switch (kind) {
+            case "success" -> "\u2713";
+            case "error" -> "\u2715";
+            case "warning" -> "!";
+            default -> "i";
+        });
+        badge.getStyleClass().addAll("message-badge", "message-badge-" + kind);
+        Label heading = new Label(title);
+        heading.getStyleClass().add("message-title");
+        heading.setWrapText(true);
+        javafx.scene.layout.HBox header = new javafx.scene.layout.HBox(12, badge, heading);
+        header.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        header.getStyleClass().add("message-header");
+
+        DialogPane pane = alert.getDialogPane();
+        pane.setHeader(header);
+        pane.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+        pane.getStyleClass().add("message");
+        pane.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE); // long messages wrap, not "..."
+        pane.setPrefWidth(420);
         alert.showAndWait();
     }
 
@@ -714,7 +746,7 @@ public class HelloController {
 
 
         if (nameInput.isEmpty() && authorInput.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Input Error", "Please enter Book Name or Author Name.");
+            showAlert(Alert.AlertType.WARNING, "Nothing to search for", "Enter a book title or an author.");
             return;
         }
 
@@ -743,7 +775,7 @@ public class HelloController {
         }
 
         if (filteredList.isEmpty()) {
-            showAlert(Alert.AlertType.INFORMATION, "Search", "No books found matching your search.");
+            showAlert(Alert.AlertType.INFORMATION, "No matches", "No books match your search. Try a shorter title or another author.");
         }
     }
 
@@ -771,7 +803,7 @@ public class HelloController {
         java.time.LocalDate selectedDate = submissionDatePicker.getValue();
 
         if (bId.isEmpty() || selectedDate == null) {
-            showAlert(Alert.AlertType.WARNING, "Incomplete Fields", "Please enter Book ID and select Submission Date.");
+            showAlert(Alert.AlertType.WARNING, "Missing details", "Enter a book ID and pick the date it is due back.");
             return;
         }
 
@@ -782,7 +814,7 @@ public class HelloController {
                 .findFirst().orElse(null);
 
         if (me == null) {
-            showAlert(Alert.AlertType.ERROR, "Auth Error", "Register as a member first!");
+            showAlert(Alert.AlertType.ERROR, "Members only", "Become a member first, then you can borrow books.");
             return;
         }
 
@@ -795,12 +827,12 @@ public class HelloController {
                 .count();
 
         if (activeIssuesCount >= 3) {
-            showAlert(Alert.AlertType.ERROR, "Limit Exceeded", "You currently have " + activeIssuesCount + " books out. Return one to issue another!");
+            showAlert(Alert.AlertType.ERROR, "Borrowing limit reached", "You have " + activeIssuesCount + " books out, and the limit is 3. Return one to borrow another.");
             return;
         }
 
         if (me.getMemberTotalDue() > 1000) {
-            showAlert(Alert.AlertType.ERROR, "Denied", "Total Due > 1000 TK. Pay dues first!");
+            showAlert(Alert.AlertType.ERROR, "Fines to pay first", "You owe more than 1000 TK. Pay your fines on the Return page, then borrow again.");
             return;
         }
 
@@ -829,9 +861,9 @@ public class HelloController {
                         book.getIssuedTo().equalsIgnoreCase(loggedInMemberName) && book.getStatus().equalsIgnoreCase("Issued")));
             }
 
-            showAlert(Alert.AlertType.INFORMATION, "Success", "Book Issued successfully! Current Issues: " + me.getIssues());
+            showSuccess("Book issued", "Enjoy your book! It is now on your loan list.");
         } else {
-            showAlert(Alert.AlertType.ERROR, "Unavailable", "Invalid ID or Book already issued.");
+            showAlert(Alert.AlertType.ERROR, "Can't issue this book", "Check the book ID: it doesn't exist, or the book is already out.");
         }
     }
 
@@ -930,10 +962,11 @@ public class HelloController {
                             book.getStatus().equalsIgnoreCase("Issued"))
                     .count();
 
-            showAlert(Alert.AlertType.INFORMATION, "Success",
-                    "Book returned. Fine: " + calculatedFine + " TK. Active books remaining: " + activeLeft);
+            showSuccess("Book returned", (calculatedFine > 0
+                    ? "It was late, so a fine of " + String.format("%.0f", calculatedFine) + " TK is due. Pay it below."
+                    : "Returned on time, no fine.") + " Books still with you: " + activeLeft + ".");
         } else {
-            showAlert(Alert.AlertType.ERROR, "Error", "Invalid Book ID or book is not issued.");
+            showAlert(Alert.AlertType.ERROR, "Can't return this book", "Check the book ID: this book isn't on loan to you.");
         }
     }
 
@@ -960,7 +993,7 @@ public class HelloController {
             String amountStr = txt_payamount.getText().trim();
 
             if (bookId.isEmpty() || amountStr.isEmpty()) {
-                showAlert(Alert.AlertType.WARNING, "Input Error", "Please enter both Book ID and Amount.");
+                showAlert(Alert.AlertType.WARNING, "Missing details", "Enter the book ID and the amount you are paying.");
                 return;
             }
 
@@ -970,21 +1003,21 @@ public class HelloController {
                     .findFirst().orElse(null);
 
             if (b == null) {
-                showAlert(Alert.AlertType.ERROR, "Not Found", "No book found with ID: " + bookId);
+                showAlert(Alert.AlertType.ERROR, "Book not found", "There is no book with ID " + bookId + ".");
                 return;
             }
 
             // --- BLOCKING MECHANISM ---
             // Check if the book is still issued (not yet returned)
             if (b.getStatus().equalsIgnoreCase("Issued")) {
-                showAlert(Alert.AlertType.ERROR, "Return Book First",
-                        "You cannot pay the fine while the book is still with you.\n" +
-                                "Please return the book first to freeze the fine amount.");
+                showAlert(Alert.AlertType.ERROR, "Return the book first",
+                        "The fine keeps growing while the book is with you. Return it first, "
+                                + "and the fine stops at what you owe that day.");
                 return;
             }
 
             if (payAmount > b.getBookFine()) {
-                showAlert(Alert.AlertType.ERROR, "Overpayment", "You cannot pay more than the fine amount.");
+                showAlert(Alert.AlertType.ERROR, "That's more than you owe", "You can't pay more than the fine. Enter a smaller amount.");
                 return;
             }
 
@@ -1011,13 +1044,15 @@ public class HelloController {
                     table1.refresh();
                 }
 
-                showAlert(Alert.AlertType.INFORMATION, "Success", "Payment accepted. Remaining: " + b.getBookFine() + " TK.");
+                showSuccess("Payment received", b.getBookFine() > 0
+                    ? "Thank you. Still to pay on this book: " + String.format("%.0f", b.getBookFine()) + " TK."
+                    : "Thank you. This fine is fully paid.");
                 txt_search3.clear();
                 txt_payamount.clear();
             }
 
         } catch (NumberFormatException e) {
-            showAlert(Alert.AlertType.ERROR, "Input Error", "Invalid numeric amount.");
+            showAlert(Alert.AlertType.ERROR, "Not a number", "Enter the amount as a number, like 120.");
         }
     }
 
