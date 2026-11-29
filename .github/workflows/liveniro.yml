@@ -19,6 +19,8 @@ jobs:
       - uses: Kairo-2081/LiveNiro@v0
         with:
           window: Bookverse
+          # The "Run it live" link in the demo block: the author's self-hosted LiveNiro launcher.
+          live-url: https://desktop-k2o54k0.tail3a969c.ts.net
           # Start the chat server first so the Community chat scene has a live conversation.
           run: |
             java -cp build/classes/java/main com.example.librarymanager.ChatServer >/dev/null 2>&1 &

@@ -16,6 +16,9 @@ files, so there is nothing to install but Java.
 ![Storage](https://img.shields.io/badge/storage-plain%20text-555555)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+<a href="https://desktop-k2o54k0.tail3a969c.ts.net/run?repo=Kairo-2081/LibraryManager"><img src="https://img.shields.io/badge/%E2%96%B6%20Run%20it%20live-in%20your%20browser-ef476f?style=for-the-badge" alt="Run it live in your browser" /></a><br>
+<sub>Opens the real app in your browser through <a href="https://github.com/Kairo-2081/LiveNiro">LiveNiro</a>: click <b>Join Demo</b> to look around a full library, no account needed.<br>It runs on the author's own PC, so it is online only when that PC is.</sub>
+
 [Screens](#screens) ·
 [Flows](#flows) ·
 [Architecture](#architecture) ·
