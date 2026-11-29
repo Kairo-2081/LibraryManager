@@ -69,7 +69,7 @@ files, so there is nothing to install but Java.
 </table>
 <p align="center">
   <a href=".liveniro/demo-tour.mp4"><b>▶ Watch the full walkthrough</b></a> (MP4 · 0:32 · chapters)
-  <br><sub>Recorded automatically by <a href="https://github.com/Kairo-2081/LiveNiro">LiveNiro</a> on every push</sub>
+  <br><sub>Recorded automatically by <a href="https://github.com/Kairo-2081/LiveNiro">LiveNiro</a> on every push · <a href="https://desktop-k2o54k0.tail3a969c.ts.net/run?repo=Kairo-2081/LibraryManager"><b>▶ Run it live</b></a></sub>
 </p>
 <!-- liveniro:end -->
 
