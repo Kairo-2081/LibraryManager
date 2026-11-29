@@ -434,6 +434,7 @@ public class HelloController {
             alert.setTitle("Duplicate Membership");
             alert.setHeaderText(null);
             alert.setContentText("You are already registered as a member!");
+            themed(alert);
             alert.showAndWait();
             return;
         }
@@ -669,7 +670,20 @@ public class HelloController {
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(content);
+        themed(alert);
         alert.showAndWait();
+    }
+
+    /** Gives a dialog the app's stylesheet, tinted for the kind of message. */
+    private void themed(Alert alert) {
+        var pane = alert.getDialogPane();
+        pane.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+        pane.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE); // let long messages wrap instead of "..."
+        switch (alert.getAlertType()) {
+            case ERROR -> pane.getStyleClass().add("screen-issue");       // coral
+            case WARNING -> pane.getStyleClass().add("screen-dashboard"); // ochre
+            default -> pane.getStyleClass().add("screen-inventory");      // teal
+        }
     }
 
 

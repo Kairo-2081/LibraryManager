@@ -493,3 +493,28 @@
     -fx-font-size: 34px;
     -fx-text-fill: -accent;
 }
+
+/* ---------- Dialogs (HelloController.themed) ---------- */
+
+.dialog-pane {
+    -fx-background-color: -ink;
+    -fx-border-color: -accent transparent transparent transparent;
+    -fx-border-width: 4 0 0 0;
+    -fx-padding: 6 6 4 6;
+}
+.dialog-pane > .content.label {
+    -fx-text-fill: -text;
+    -fx-font-size: 14px;
+    -fx-padding: 14 16 6 10;
+}
+.dialog-pane > .button-bar > .container { -fx-padding: 8 14 12 14; }
+.dialog-pane .button { -fx-pref-width: 90px; }
+.dialog-pane .button:default {
+    -fx-background-color: -accent;
+    -fx-text-fill: -on-accent;
+    -fx-font-weight: bold;
+}
+.dialog-pane:information > .graphic-container,
+.dialog-pane:warning > .graphic-container,
+.dialog-pane:error > .graphic-container,
+.dialog-pane:confirmation > .graphic-container { -fx-padding: 14 0 0 16; }
