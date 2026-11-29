@@ -6,41 +6,32 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="386.0" prefWidth="440.0" spacing="20.0" style="-fx-border-color: #00524D; -fx-border-width: 2;" styleClass="root_one" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.librarymanager.HelloController">
-
+<VBox prefHeight="386.0" prefWidth="440.0" spacing="8.0" styleClass="popup" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.librarymanager.HelloController">
     <children>
-        <Label text="USER LOGIN" textFill="#cbefeb">
-            <font>
-                <Font name="Algerian" size="24.0" />
-            </font>
-        </Label>
+        <Label styleClass="popup-title" text="Log in" />
+        <Label styleClass="muted" text="Welcome back to BookVerse." />
 
-        <VBox maxWidth="300.0" spacing="10.0">
+        <VBox spacing="6.0" VBox.vgrow="NEVER">
             <children>
-                <Label text="Gmail Address" textFill="#caede9">
-                    <font><Font name="Arial Rounded MT Bold" size="17.0" /></font>
-                </Label>
-                <TextField fx:id="loginEmail" prefHeight="35.0" promptText="example@gmail.com" style="-fx-background-radius: 20; -fx-text-fill: black;">
-               <font>
-                  <Font name="Arial Rounded MT Bold" size="12.0" />
-               </font></TextField>
-
-                <Label text="Password" textFill="#caede9">
-                    <font><Font name="Arial Rounded MT Bold" size="17.0" /></font>
-                </Label>
-                <PasswordField fx:id="loginPass" prefHeight="35.0" promptText="••••••••" style="-fx-background-radius: 20; -fx-text-fill: black;" />
+                <Label styleClass="field-label" text="Email" />
+                <TextField fx:id="loginEmail" prefHeight="38.0" promptText="you@example.com" />
+                <Label styleClass="field-label" text="Password" />
+                <PasswordField fx:id="loginPass" prefHeight="38.0" promptText="Your password" />
             </children>
+            <VBox.margin>
+                <javafx.geometry.Insets top="18.0" />
+            </VBox.margin>
         </VBox>
 
-        <HBox alignment="CENTER" spacing="20.0">
+        <HBox spacing="12.0">
             <children>
-                <Button mnemonicParsing="false" onAction="#processLogin" prefHeight="30.0" prefWidth="100.0" styleClass="add" text="LOG IN" textFill="#caede9">
-                    <font><Font name="Algerian" size="12.0" /></font>
-                </Button>
-                <Button mnemonicParsing="false" onAction="#closePopup" prefHeight="30.0" prefWidth="100.0" styleClass="add" text="CANCEL" textFill="#caede9" />
+                <Button defaultButton="true" mnemonicParsing="false" onAction="#processLogin" prefHeight="40.0" prefWidth="120.0" styleClass="primary" text="Log in" />
+                <Button cancelButton="true" mnemonicParsing="false" onAction="#closePopup" prefHeight="40.0" styleClass="link-button" text="Cancel" />
             </children>
+            <VBox.margin>
+                <javafx.geometry.Insets top="22.0" />
+            </VBox.margin>
         </HBox>
     </children>
 </VBox>

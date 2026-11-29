@@ -655,6 +655,8 @@ public class HelloController {
             ((Label) cardRoot.lookup("#cardProf")).setText(me.getProfession());
             ((Label) cardRoot.lookup("#cardMail")).setText(me.getMail());
             Stage stage = new Stage();
+            stage.setTitle("Library card");
+            stage.setResizable(false);
             stage.setScene(new Scene(cardRoot));
             stage.show();
         } catch (IOException e) {
@@ -757,9 +759,13 @@ public class HelloController {
             ((Label) root.lookup("#cardBookId")).setText(book.getId());
             ((Label) root.lookup("#cardBookName")).setText(book.getName());
             ((Label) root.lookup("#cardAuthor")).setText(book.getAuthor());
-            ((Label) root.lookup("#cardStatus")).setText(book.getStatus());
+            Label cardStatus = (Label) root.lookup("#cardStatus");
+            cardStatus.setText(book.getStatus());
+            cardStatus.getStyleClass().setAll("label", "tag", StatusCell.kindOf(book.getStatus()));
             ((Label) root.lookup("#cardTotalIssues")).setText(String.valueOf(book.getTotalIssues()));
             Stage stage = new Stage();
+            stage.setTitle("Book details");
+            stage.setResizable(false);
             stage.setScene(new Scene(root));
             stage.show();
         } catch (IOException e) {
