@@ -143,9 +143,6 @@ public class HelloController {
         if (btn_user_profile != null) setupProfileMenu();
 
 
-        // Inventory, Issue and Return all show the Status column as a coloured tag.
-        if (status != null) status.setCellFactory(col -> new StatusCell<>());
-
         if (inventoryTable != null) {
             book_id.setCellValueFactory(new PropertyValueFactory<>("id"));
             book_name.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -434,7 +431,6 @@ public class HelloController {
             alert.setTitle("Duplicate Membership");
             alert.setHeaderText(null);
             alert.setContentText("You are already registered as a member!");
-            themed(alert);
             alert.showAndWait();
             return;
         }
@@ -656,8 +652,6 @@ public class HelloController {
             ((Label) cardRoot.lookup("#cardProf")).setText(me.getProfession());
             ((Label) cardRoot.lookup("#cardMail")).setText(me.getMail());
             Stage stage = new Stage();
-            stage.setTitle("Library card");
-            stage.setResizable(false);
             stage.setScene(new Scene(cardRoot));
             stage.show();
         } catch (IOException e) {
@@ -670,20 +664,7 @@ public class HelloController {
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(content);
-        themed(alert);
         alert.showAndWait();
-    }
-
-    /** Gives a dialog the app's stylesheet, tinted for the kind of message. */
-    private void themed(Alert alert) {
-        var pane = alert.getDialogPane();
-        pane.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
-        pane.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE); // let long messages wrap instead of "..."
-        switch (alert.getAlertType()) {
-            case ERROR -> pane.getStyleClass().add("screen-issue");       // coral
-            case WARNING -> pane.getStyleClass().add("screen-dashboard"); // ochre
-            default -> pane.getStyleClass().add("screen-inventory");      // teal
-        }
     }
 
 
@@ -773,13 +754,9 @@ public class HelloController {
             ((Label) root.lookup("#cardBookId")).setText(book.getId());
             ((Label) root.lookup("#cardBookName")).setText(book.getName());
             ((Label) root.lookup("#cardAuthor")).setText(book.getAuthor());
-            Label cardStatus = (Label) root.lookup("#cardStatus");
-            cardStatus.setText(book.getStatus());
-            cardStatus.getStyleClass().setAll("label", "tag", StatusCell.kindOf(book.getStatus()));
+            ((Label) root.lookup("#cardStatus")).setText(book.getStatus());
             ((Label) root.lookup("#cardTotalIssues")).setText(String.valueOf(book.getTotalIssues()));
             Stage stage = new Stage();
-            stage.setTitle("Book details");
-            stage.setResizable(false);
             stage.setScene(new Scene(root));
             stage.show();
         } catch (IOException e) {

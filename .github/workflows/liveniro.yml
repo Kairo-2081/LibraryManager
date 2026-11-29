@@ -26,13 +26,13 @@ jobs:
             java -cp build/classes/java/main com.example.librarymanager.ChatServer >/dev/null 2>&1 &
             sleep 1
             ./gradlew --no-daemon -q run
-          # A full tour: welcome, Try the demo library, then every page in the sidebar and the chat.
+          # A full tour: welcome, Join Demo, then every page in the sidebar and the chat.
           scenes: |
             ## Welcome
             wait 2.5
 
             ## Join the demo
-            click 556 502            # Try the demo library: a full library, no account needed
+            click 556 502            # Join Demo: a full library, no account needed
             wait 1
 
             ## Dashboard
@@ -55,7 +55,7 @@ jobs:
             wait 1.5
             click 321 291            # Book ID
             type B102
-            click 652 291            # return the overdue book; its fine moves to Fines due
+            click 652 291            # return the overdue book; its fine moves to Due fines
             wait 2.5
             focus Success            # the confirmation dialog
             key Return               # close it
@@ -64,7 +64,7 @@ jobs:
             ## Community chat
             click 120 127            # back to the dashboard
             wait 0.8
-            click 820 166            # Open reader chat
+            click 820 166            # CHAT
             wait 1
             # another member joins and posts while the demo user watches
             sh (exec 3<>/dev/tcp/127.0.0.1/12345; sleep 0.6; echo "Abir: Has anyone finished The Alchemist yet?" >&3; sleep 2.2; echo "Lamine: Yes! Returning it tomorrow, it's great." >&3; sleep 6) >/dev/null 2>&1 &
