@@ -92,6 +92,7 @@ about 1,400 lines of Java plus FXML views and one stylesheet.
 - [Architecture](#architecture)
 - [Repository structure](#repository-structure)
 - [Getting started](#getting-started)
+- [Benchmarks](#benchmarks)
 - [Built with](#built-with)
 - [Known limitations](#known-limitations)
 - [Contributing](#contributing)
@@ -328,6 +329,7 @@ flowchart LR
 ├── user_data.txt                Login accounts
 ├── build.gradle.kts             Gradle build (Kotlin DSL)
 ├── gradlew, gradlew.bat         Gradle wrapper
+├── bench/                       Chat server load test (see Benchmarks)
 └── docs/tools/render_previews.py  Regenerates the layout previews from the FXML
 ```
 
@@ -370,6 +372,33 @@ java -cp build/classes/java/main com.example.librarymanager.ChatServer
 ```
 
 It prints `Chat Server started on port 12345`. Then launch the app as above. To chat across machines, change the host in `ChatController.java`.
+
+## Benchmarks
+
+How the chat room holds up under load, measured with the chat server exactly as it ships
+(`ChatServer.java` and `ClientHandler.java`) and the load test in [`bench/`](bench/).
+
+| What | Result, 50 members connected |
+| --- | --- |
+| Time for a message to reach the other 49 members | **0.27–0.34 ms** median, 0.75–2.7 ms at p95 |
+| Messages delivered per second, everyone sending at once | **548,000–597,000** |
+| Messages lost out of 1,000,000 deliveries | **0** in every run |
+
+Measured on 2 December 2026, three runs on a 2-thread Intel Xeon at 2.3 GHz with OpenJDK 21,
+over loopback (client and server on one machine), so the numbers show the server's own cost, not a
+network's. The slowest message in a run (p99) was 1.9–11 ms; the worst of those came from the
+first run, while the JVM was still warming up.
+
+### Run it yourself
+
+```bash
+./bench/chat-bench.sh                     # 50 members, 3 runs
+MEMBERS=100 RUNS=5 ./bench/chat-bench.sh  # more members, more runs
+```
+
+It needs only a JDK (17 or newer), not Gradle or JavaFX: it compiles the two server classes and
+the load test, starts the server on port 12345 and stops it afterwards. Close any chat server you
+already have running first.
 
 ## Built with
 
