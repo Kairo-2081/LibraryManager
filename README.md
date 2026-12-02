@@ -93,6 +93,7 @@ about 1,400 lines of Java plus FXML views and one stylesheet.
 - [Repository structure](#repository-structure)
 - [Getting started](#getting-started)
 - [Benchmarks](#benchmarks)
+- [Target benchmarks](#target-benchmarks)
 - [Built with](#built-with)
 - [Known limitations](#known-limitations)
 - [Contributing](#contributing)
@@ -399,6 +400,19 @@ MEMBERS=100 RUNS=5 ./bench/chat-bench.sh  # more members, more runs
 It needs only a JDK (17 or newer), not Gradle or JavaFX: it compiles the two server classes and
 the load test, starts the server on port 12345 and stops it afterwards. Close any chat server you
 already have running first.
+
+## Target benchmarks
+
+Where the numbers should go next, and how. The chat rows are measured with `./bench/chat-bench.sh`
+on the same kind of machine as [Benchmarks](#benchmarks).
+
+| Metric | Now | Target | How to get there |
+| --- | --- | --- | --- |
+| Chat deliveries per second, 50 members | 548k–597k | **1,000,000** | `ClientHandler` sends each message through a `PrintWriter` with auto-flush on, so every delivery to every member is its own system call. `ChatServer.broadcast` also holds one lock while it writes to all members. Give each member an outgoing queue drained by its own thread, flushing once per batch, and have `broadcast` copy the member list (`CopyOnWriteArraySet`) instead of locking it. |
+| Slowest message (p99), 50 members | 1.9–11 ms | **under 2 ms in every run** | The same change: today one slow member holds up the whole broadcast. Warm up the JVM before measuring, so the first run doesn't count start-up. |
+| Members on one server | 50 tested | **1,000 at under 1 ms median** | One platform thread per member is fine for 50, but not for 1,000. Run handlers on Java 21 virtual threads (`Thread.ofVirtual().start(handler)`), then rerun with `MEMBERS=1000 ./bench/chat-bench.sh`. |
+| Errors when someone joins mid-conversation | Possible | **0** | A new member is added to the broadcast list before its `out` writer exists, so a message arriving in that moment throws a `NullPointerException`. Nothing catches it, so it ends the *sender's* thread. Create the writer in the constructor, before the member is added, and add a test that joins members while messages are flowing. |
+| App start to the login window | Not measured | **under 2 s** | `module-info.java` requires seven libraries the code never uses: FXGL (a full game engine), TilesFX, ControlsFX, FormsFX, ValidatorFX, BootstrapFX and Ikonli. Removing them and their Gradle dependencies shrinks what loads at start-up. Add a start-up timing to `bench/` first, so the before and after are both measured. |
 
 ## Built with
 
